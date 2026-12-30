@@ -31,7 +31,7 @@ class Engine {
   audio(chs) { if (!this.on || this.paused) return; const raw = this.resample(Ears.mix(chs), this.ctx.sampleRate); let s = 0; for (const v of raw) s += v * v; const r = Math.sqrt(s / (raw.length || 1)); // how loud the room really is
     this.floor = r < this.floor ? r * .3 + this.floor * .7 : this.floor * 1.004; if (r > this.floor * 2.5) this.voice = this.voice ? this.voice * .93 + r * .07 : r;
     const y = this.ears.run(raw), out = new Int16Array(y.length); s = 0; for (let i = 0; i < y.length; i++) { s += y[i] * y[i]; out[i] = Math.max(-1, Math.min(1, y[i])) * 32767; }
-    this.pcm.push(out); this.total += out.length; while (this.total - this.gone > RATE * 2400) this.gone += this.pcm.shift().length; // keeps the last 40 minutes of sound; the words are all kept
+    this.pcm.push(out); this.o.onPcm?.(out); this.total += out.length; while (this.total - this.gone > RATE * 2400) this.gone += this.pcm.shift().length; // keeps the last 40 minutes of sound; the words are all kept
     this.queue.push(out); this.flush(); this.o.onLevel?.(Math.sqrt(s / (y.length || 1))); }
   resample(x, from) { if (from === RATE) return x; const k = from / RATE, h = Math.ceil(k * 1.5), old = this.tail || new Float32Array(0), z = new Float32Array(old.length + x.length); z.set(old); z.set(x, old.length); let c = this.at ?? h; const y = []; // carries over between pieces, so there are no clicks at the joins
     for (; c + h < z.length; c += k) { let s = 0, w = 0; for (let j = Math.ceil(c - h); j <= c + h; j++) { if (j < 0) continue; const g = 1 + Math.cos(Math.PI * (j - c) / (h + .01)); s += z[j] * g; w += g; } y.push(s / w); }

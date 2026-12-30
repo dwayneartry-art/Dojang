@@ -11,9 +11,10 @@ No keys are in this code. The Soniox and Claude keys are typed into the app and 
 |---|---|
 | `src/engine.js` | Microphone, live Korean and English, lines, second listen |
 | `src/ears.js` | Lifts faint and distant voices before they are sent for transcription |
+| `src/recording.js` | Keeps each conversation's sound (packed 4 to 1) and plays it back |
 | `src/voice.js` | Works out which voice is yours, on the phone |
-| `src/app.js` | Screens, lessons, storage, Claude |
-| `src/phrases.js` | Ready-made shop phrases, people, sample chat |
+| `src/app.js` | Screens, lessons, the course, storage, Claude |
+| `src/phrases.js` | Phrases it knows instantly, topics, sample chat |
 | `src/ko.js` | Romanisation, phonetics, text matching |
 
 `npm run build` makes `www/`. `npm test` plays a two-voice bilingual chat through the real microphone path with stand-in services. `test/group.py` does the same for four people at a distance, transcribing the app's own microphone output with a real Korean recogniser (models from sherpa-onnx, in `/tmp/asr`).

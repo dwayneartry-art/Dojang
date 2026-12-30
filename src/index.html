@@ -65,6 +65,20 @@ label.row{min-height:44px}input[type=checkbox]{width:24px;min-height:24px;accent
 #set{z-index:7}#who{position:fixed;inset:0;z-index:16;background:rgba(10,16,13,.55);display:grid;place-items:center;padding:20px}
 .who{width:10px;height:10px;border-radius:50%;background:#d5301a}.w1{background:#2f7fd1}.w2{background:#2c8f4e}.w3{background:#9a55c4}.w4{background:#c27a00}#show{z-index:18;background:var(--yel);color:var(--ony);display:grid;place-content:center;gap:18px;padding:28px;text-align:center;width:100%}#show .ko{font-size:clamp(38px,12vw,80px)}
 .steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:12px}.steps li{counter-increment:s;padding-left:44px;min-height:32px;padding-top:3px;position:relative}.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--yel);color:var(--ony);display:grid;place-items:center;font:400 18px 'Do Hyeon',sans-serif}a.btn{text-decoration:none}
+/* recording and playing */
+html.app #live,html.app #play,html.app #set{height:100vh;bottom:auto}html.app body{height:100vh}html.app{--top:calc(env(safe-area-inset-top,0px) + 14px)}
+.dot{width:12px;height:12px;border-radius:50%;background:#8d8450;flex:none}.dot.on{background:#d5301a;animation:p 1.4s infinite}@keyframes p{50%{opacity:.25}}#clock{font-variant-numeric:tabular-nums;font-weight:500}.folk{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hear{display:flex;flex-direction:column}#hear:empty{display:none}
+.bigseal span{display:grid;justify-items:center;gap:8px}.bigseal svg.i{width:min(19vw,76px);height:min(19vw,76px);stroke-width:1.7}.bigseal b{font:400 32px/1 "Do Hyeon","IBM Plex Sans KR",sans-serif}
+.next{display:flex;align-items:center;gap:12px;width:100%;background:var(--card);border-radius:20px;padding:14px 14px 14px 18px}.next small{color:var(--sub);display:block}.next b{font:400 22px/1.15 "Do Hyeon","IBM Plex Sans KR",sans-serif}.ic.go{background:var(--rf);color:#fff}.ic.go svg{fill:currentColor}
+.date{margin:18px 0 2px;color:var(--sub);font-size:17px}.date:first-child{margin-top:0}
+.seg{display:flex;background:var(--card);border-radius:16px;padding:4px}.seg button{flex:1;text-align:center;border-radius:12px;font-weight:500}.seg button[aria-pressed=true]{background:var(--bg);font-weight:700}
+.chip,.chips button{background:var(--card);border-radius:22px;padding:8px 14px;font-weight:700;flex:none}.chips{display:flex;flex-wrap:wrap;gap:8px}
+.b.now{outline:3px solid var(--red);outline-offset:2px}
+.player{position:sticky;bottom:0;display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--bg);border-top:1px solid var(--line);max-width:640px;margin:0 auto}.player .ic{width:44px;height:44px}.player .sub{font-size:13px;font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;height:26px;min-height:0;padding:0;border:0;background:none;display:block}input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(var(--rf),var(--rf)) 0/var(--p,0%) 100% no-repeat var(--line)}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--rf);margin-top:-7px}
+.path{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}.path button{display:flex;align-items:center;gap:14px;padding:13px 14px;border-radius:20px;background:var(--card);width:100%}.path .here{box-shadow:inset 0 0 0 3px var(--yel)}.ring{width:52px;height:52px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(var(--rf) var(--p),var(--line) 0)}.ring i{width:40px;height:40px;border-radius:50%;background:var(--card);display:grid;place-items:center;font:500 13px "IBM Plex Sans KR",sans-serif}
+summary{min-height:44px;cursor:pointer;font-weight:700}
 /* stamp moment */
 #stamp{z-index:17;background:var(--yel);color:var(--ony);align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center;width:100%}
 .stamps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;background:#fff;border-radius:22px;padding:15px;width:100%;max-width:380px}.stamps i{aspect-ratio:1;border-radius:50%;border:2px dashed #b9b08a;display:grid;place-items:center;font:400 15px "Do Hyeon";color:#776f4d}.stamps i.on{border:0;color:#d5301a}.stamps svg{width:100%;height:100%}.stamps i.new{animation:st .5s .35s cubic-bezier(.3,1.5,.5,1) both}@keyframes st{from{transform:scale(3.4) rotate(-30deg);opacity:0}}
@@ -76,6 +90,6 @@ label.row{min-height:44px}input[type=checkbox]{width:24px;min-height:24px;accent
 <div id="live" hidden></div><div id="play" hidden></div><div id="set" hidden></div><div id="who" hidden></div>
 <button id="stamp" data-a="hideStamp" hidden></button><button id="show" data-a="hideShow" hidden></button>
 <div id="toast" role="status"></div>
-<script src="ko.js"></script><script src="phrases.js"></script><script src="voice.js"></script><script src="ears.js"></script><script src="engine.js"></script><script src="app.js"></script>
+<script src="ko.js"></script><script src="phrases.js"></script><script src="voice.js"></script><script src="ears.js"></script><script src="engine.js"></script><script src="recording.js"></script><script src="app.js"></script>
 </body>
 </html>

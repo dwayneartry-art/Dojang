@@ -34,7 +34,9 @@ const SAYS = [
  ['Where is the toilet?','화장실 어디예요?',[['화장실','toilet'],['어디예요?','where is it?']]],
  ["I don't speak much Korean",'한국어 잘 못해요',[['한국어','Korean'],['잘','well'],['못해요',"I can't do"]]],
 ];
-// People, not places: who you are with decides how you should speak.
+// What a conversation was about. Claude picks one afterwards; nobody has to choose.
+const TOPICS = { shop:['Shopping','점'], food:['Food and drink','밥'], travel:['Getting around','길'], home:['Home life','집'], friends:['Friends','친'], work:['Work','일'], health:['Health','약'], errands:['Errands','심'], talk:['Everyday talk','말'] };
+// Only for conversations saved before the app worked this out by itself.
 const PEOPLE = { shop:['Shop or café','점','polite'], partner:['My partner','애','casual'], friend:['A friend','친','casual'], group:['A group','들','polite'], new:['Someone new','첫','polite'], solo:['Just me','나','polite'] };
 const OLD = { store:'shop', cafe:'shop', food:'shop', taxi:'shop', any:'new' };
 const DEMO = [

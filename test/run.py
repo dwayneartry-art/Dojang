@@ -59,13 +59,13 @@ async def main():
     await pg.wait_for_timeout(8500);await shot('live3')
     rows=await pg.evaluate("JSON.parse(localStorage['dj.live']).c.lines.map(x=>[x.who,x.said,x.ko,x.en])");good=[m['who'] for m in meta]
     print('LIVE who ok' if [r[0] for r in rows]==good else 'LIVE who BAD',*rows,sep='\n  ')
-    await tap('endLive');await pg.wait_for_timeout(3500);await shot('stamp');await tap('hideStamp');await pg.wait_for_timeout(600);await shot('chat')
-    v=await pg.evaluate("Object.values(JSON.parse(localStorage['dj.convos']))[0]");print('FINAL who','ok' if [l['who'] for l in v['lines']]==good else 'BAD','clips',sum(1 for l in v['lines'] if l.get('clip')),v['title'],[i['id'] for i in v['items']],v['lines'][1])
+    await tap('endLive');await pg.wait_for_timeout(3500);await shot('stamp');await tap('hideStamp');await pg.wait_for_timeout(900);await shot('chat')
+    v=await pg.evaluate("Object.values(JSON.parse(localStorage['dj.convos']))[0]");print('FINAL who','ok' if [l['who'] for l in v['lines']]==good else 'BAD','rec',v.get('rec'),v['title'],[i['id'] for i in v['items']],v['lines'][1])
     print('voice learned',await pg.evaluate("(v=>v&&[Math.round(Math.exp(v.p/v.pn))+'Hz',v.n])(JSON.parse(localStorage['dj.voice']||'null'))"))
     print('cfg',json.dumps(log['cfg'],ensure_ascii=False));print('rest',log['rest'],'wav bytes',log['wav']);print('ai',[a[0] for a in log['ai']])
-    print('clip bytes',await pg.evaluate("new Promise(r=>{const q=indexedDB.open('dojang',1);q.onsuccess=()=>{const g=q.result.transaction('clips').objectStore('clips').getAll();g.onsuccess=()=>r(g.result.map(x=>x.byteLength))}})"))
+    if 0:print('clip bytes',await pg.evaluate("new Promise(r=>{const q=indexedDB.open('dojang',1);q.onsuccess=()=>{const g=q.result.transaction('clips').objectStore('clips').getAll();g.onsuccess=()=>r(g.result.map(x=>x.byteLength))}})"))
     await pg.evaluate("document.querySelector('#view').scrollTop=9999");await shot('chat2')
-    await tap('learnChat');seen={}
+    await tap('part','[data-k=study]');await tap('learnChat');seen={}
     for i in range(70):
       if await pg.locator('#play h1').count():break
       t=await pg.locator('#play h2').first.inner_text()
