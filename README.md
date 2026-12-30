@@ -26,3 +26,6 @@ No keys are in this code. The Soniox and Claude keys are typed into the app and 
 - `src/basics.js`: thirteen sentence shapes and the "Where are you going?" phrases. Works offline with no key.
 - Ask: a chat that follows the learner's own standing instruction. Falls back to the built-in phrases when Claude cannot be reached.
 - Korean age: distinct Korean words the learner can say from memory or said in recordings, set against rough child vocabulary sizes. For fun, not an assessment.
+
+- `src/ways.js`: other natural ways to say each built-in phrase (casual, polite, extra polite, slang) and the marking. An answer is right, understood with a tip, or not there yet. Word order at the front of a sentence is free; the action has to stay whole and last. Claude is asked only when the phone cannot tell.
+- `src/say.js`: Korean woman's voice from Soniox text to speech, kept on the phone after the first time. Falls back to the phone's own voice.

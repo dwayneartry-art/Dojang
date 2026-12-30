@@ -21,6 +21,15 @@ async def claude(r):
     o=dict(mine=dict(ko='치킨 먹었어',en='',better='',betterEn=''),ko='안녕! 오늘 뭐 먹었어?' if first else '와, 맛있겠다! 누구랑 먹었어?',en='Hi! What did you eat today?' if first else 'Ooh, sounds tasty! Who did you eat with?',mood='happy',hints=[dict(ko='치킨 먹었어',en='I had chicken'),dict(ko='아직 안 먹었어',en="I haven't eaten yet")])
     await r.fulfill(status=200,headers=H,json=dict(content=[dict(type='text',text=json.dumps(o,ensure_ascii=False))]))
 P=[]
+VOX=[]
+async def soniox(r): # stand-in for the voice service: a list of voices, and a short tone for every phrase
+    H={'access-control-allow-origin':'*','access-control-allow-headers':'*'}
+    if r.request.method=='OPTIONS':return await r.fulfill(status=204,headers=H)
+    if 'shared-voices' in r.request.url:return await r.fulfill(headers=H,json=dict(voices=[dict(id='Emma',gender='female',age='young',accent='british',description='Offhand British delivery',use_case=['conversational'],style=['bright']),dict(id='Sora',gender='female',age='old',accent='korean',description='Slow, grandmotherly Korean voice',use_case=['narration'],style=['calm']),dict(id='Jiwoo',gender='female',age='young',accent='korean',description='Warm young Seoul voice, easy and natural',use_case=['conversational'],style=['warm','friendly'])],next_page_cursor=None))
+    if VOXFAIL['on']:return await r.fulfill(status=VOXFAIL['on'],headers=H,json={})
+    VOX.append((json.loads(r.request.post_data),r.request.headers.get('authorization')));import wave,io,struct,math
+    b=io.BytesIO();w=wave.open(b,'wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(24000);w.writeframes(b''.join(struct.pack('<h',int(6000*math.sin(i/9))) for i in range(9600)));w.close();await r.fulfill(headers=H,content_type='audio/mpeg',body=b.getvalue())
+VOXFAIL={'on':0}
 async def fonts(r):
     u=r.request.url
     if 'googleapis' in u:return await r.fulfill(headers={'access-control-allow-origin':'*'},content_type='text/css',body=open('/tmp/fonts/all.css').read().replace('/tmpfonts/','https://fonts.gstatic.com/') if os.path.exists('/tmp/fonts/all.css') else '')
@@ -33,7 +42,7 @@ async def main():
     b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox','--use-fake-ui-for-media-stream','--use-fake-device-for-media-stream'])
     for mode,h in (('light',780),('dark',640)):
      c=await b.new_context(viewport={'width':390 if h>700 else 360,'height':h},device_scale_factor=1.5,color_scheme=mode,permissions=['microphone'],reduced_motion='reduce' if 'still' in sys.argv else 'no-preference');pg=await c.new_page();errs=[]
-     pg.on('pageerror',lambda e:errs.append(str(e)));await pg.route('https://fonts.*/**',fonts);await pg.route('https://api.anthropic.com/**',claude)
+     pg.on('pageerror',lambda e:errs.append(str(e)));await pg.route('https://fonts.*/**',fonts);await pg.route('https://api.anthropic.com/**',claude);await pg.route('https://api.soniox.com/v1/shared-voices**',soniox);await pg.route('https://tts-rt.soniox.com/**',soniox)
      await pg.add_init_script(f"if(!localStorage['dj.v3'])Object.entries({json.dumps(seed,ensure_ascii=False)}).forEach(([k,v])=>localStorage['dj.'+k]=JSON.stringify(v))")
      n=[0]
      async def shot(k):
