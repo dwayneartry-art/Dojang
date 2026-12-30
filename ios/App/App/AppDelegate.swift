@@ -25,10 +25,10 @@ class AppDelegate: NSObject, UIApplicationDelegate {
     }
 }
 
-// "Hey Siri, listen with Dojang", the Action Button, Spotlight and the Shortcuts app.
+// "Hey Siri, listen with 똑똑해", the Action Button, Spotlight and the Shortcuts app.
 struct StartListeningIntent: AppIntent {
     static let title: LocalizedStringResource = "Start listening"
-    static let description = IntentDescription("Opens Dojang and starts listening to a conversation.")
+    static let description = IntentDescription("Opens 똑똑해 and starts listening to a conversation.")
     static let openAppWhenRun = true
 
     @MainActor

@@ -67,8 +67,8 @@ async def main():
     await pg.evaluate("document.querySelector('#view').scrollTop=9999");await shot('chat2')
     await tap('part','[data-k=study]');await tap('learnChat');seen={}
     for i in range(70):
-      if await pg.locator('#play h1').count():break
-      t=await pg.locator('#play h2').first.inner_text()
+      if await pg.locator('#play .fin').count():break
+      t=await pg.locator('#play .coach .mean').first.inner_text()
       if t not in seen:seen[t]=1;await pg.wait_for_timeout(150);await shot('q%d'%len(seen))
       if await pg.locator('[data-a=opt]:not([disabled])').count():
         await pg.locator('[data-a=opt]',has_text='What do you want to eat?').click();await shot('qok')

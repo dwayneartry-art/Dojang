@@ -1,4 +1,6 @@
-# Dojang
+# 똑똑해 (Ttokttokae)
+
+The name means "you're smart", and 똑똑 is the sound of a knock. The mascot is 똑이 (Ttogi), a walnut, drawn in `src/mascot.js`. The web address, storage names and bundle id still say Dojang on purpose: changing them would cut installed copies off from their data.
 
 Learn Korean from your own conversations. One codebase, two ways to install it:
 
