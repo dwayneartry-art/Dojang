@@ -40,7 +40,7 @@ async def main():
     async def shot(k):
       await pg.screenshot(path=f'/tmp/g_{k}.png');w=await pg.evaluate('document.documentElement.scrollWidth');print('OVERFLOW '+k) if w>390 else None
     async def tap(a,x=''):await pg.locator(f'[data-a="{a}"]{x}').first.click()
-    await pg.goto('http://localhost:8126/index.html');await pg.wait_for_timeout(400);await shot('home');await tap('begin');await pg.wait_for_timeout(int(meta[-1]['end'])+2500);await shot('live')
+    await pg.goto('http://localhost:8126/index.html');await pg.wait_for_timeout(400);await tap('tourEnd');await shot('home');await tap('begin');await pg.wait_for_timeout(int(meta[-1]['end'])+2500);await shot('live')
     rows=await pg.evaluate("JSON.parse(localStorage['dj.live']).c.lines.map(x=>[x.who,x.spk])");good=[m['who'] for m in meta];print('speakers live','ok' if [r[0] for r in rows]==good else rows)
     for h in heard:print('  ',h)
     await pg.locator('.ln:not(.me) .tag').last.click();await shot('who');await pg.fill('#wname','Jihun');await pg.keyboard.press('Enter');await pg.wait_for_timeout(200)
@@ -52,7 +52,7 @@ async def main():
     await tap('plToggle');await pg.wait_for_timeout(2600);t1=await pg.inner_text('#plt');n1=await pg.evaluate("document.querySelector('.b.now')?.innerText");await shot('playing')
     await pg.evaluate("()=>{const r=document.querySelector('#plr');r.value=16000;r.dispatchEvent(new Event('input',{bubbles:true}));r.dispatchEvent(new Event('change',{bubbles:true}))}");await pg.wait_for_timeout(1500);print('play',t1,repr(n1),'| after seek',await pg.inner_text('#plt'),repr(await pg.evaluate("document.querySelector('.b.now')?.innerText")));await shot('seek')
     await tap('plRate');await tap('plToggle');print('paused',await pg.get_attribute('#plb','aria-label'));await pg.locator('.b').nth(1).click();await pg.wait_for_timeout(700);print('tap line 2 ->',await pg.inner_text('#plt'),await pg.get_attribute('#plb','aria-label'))
-    await tap('part','[data-k=study]');await shot('study');await tap('tab','[data-k=log]');await shot('list');await tap('tab','[data-k=learn]');await pg.wait_for_timeout(800);await shot('course');print('course units',await pg.locator('.trail button').count(),(await pg.locator('.trail').inner_text()).replace('\n',' '))
+    await tap('part','[data-k=study]');await shot('study');await tap('tab','[data-k=log]');await shot('list');await tap('tab','[data-k=learn]');await tap('path','[data-k=mine]');await pg.wait_for_timeout(800);await shot('course');print('course units',await pg.locator('.trail button').count(),(await pg.locator('.trail').inner_text()).replace('\n',' '))
     await tap('unit');await shot('unit');await tap('studyUnit');await shot('pattern');await tap('seen');await pg.wait_for_timeout(200);await shot('say');await tap('closePlay');await tap('tab','[data-k=listen]');await shot('home2')
     print(log['course'][420:900]);print('ERR',errs);await b.close()
   finally:srv.kill()

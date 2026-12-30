@@ -22,7 +22,7 @@ async def main():
     async def flow(standalone):
       c=await b.new_context(viewport={'width':397,'height':740},device_scale_factor=1.5,user_agent=UA,color_scheme='dark',permissions=['microphone']);pg=await c.new_page();pg.on('pageerror',lambda e:errs.append(str(e)));await pg.route_web_socket('wss://stt-rt.soniox.com/**',ws);await pg.route('https://api.anthropic.com/**',cl)
       if standalone:await pg.add_init_script("Object.defineProperty(navigator,'standalone',{value:true})")
-      await pg.goto('http://localhost:8127/index.html');await pg.wait_for_timeout(400)
+      await pg.goto('http://localhost:8127/index.html');await pg.wait_for_timeout(400);await pg.locator('[data-a="tourEnd"]').click()
       async def shot():n[0]+=1;await pg.screenshot(path=f'/tmp/u{n[0]}.png');assert await pg.evaluate('document.documentElement.scrollWidth')<=397
       async def tap(a):await pg.locator(f'[data-a="{a}"]').first.click();await pg.wait_for_timeout(250)
       async def key(k,v):await pg.fill('#new-'+k,v);await tap('checkKey');await pg.wait_for_timeout(300);m=pg.locator('#keymsg');return (await m.inner_text()) if await m.count() and await m.is_visible() else '-> '+await pg.locator('#set h1').inner_text()

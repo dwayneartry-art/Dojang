@@ -53,7 +53,7 @@ async def main():
       await pg.screenshot(path=f'/tmp/n_{k}.png');w=await pg.evaluate('document.documentElement.scrollWidth')
       if w>390:print('OVERFLOW',k,w)
     async def tap(a,x=''):await pg.locator(f'[data-a="{a}"]{x}').first.click()
-    await pg.goto('http://localhost:8124/index.html');await pg.wait_for_timeout(400);await shot('setup');await tap('openSet');await shot('settings')
+    await pg.goto('http://localhost:8124/index.html');await pg.wait_for_timeout(400);await tap('tourEnd');await shot('setup');await tap('openSet');await shot('settings')
     await pg.fill('#k-soniox','test-key');await pg.fill('#k-claude','test-key2');await pg.fill('#s-partner','Mina');await tap('saveKeys');await pg.wait_for_timeout(200);await shot('home')
     await tap('begin');await pg.wait_for_timeout(5200);await shot('live1');await pg.wait_for_timeout(5500);await shot('live2')
     await pg.wait_for_timeout(8500);await shot('live3')

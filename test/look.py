@@ -13,7 +13,7 @@ C=[dict(id='c1',t=now-36e5,title='Deciding on dinner',topic='food',summary='You 
  dict(id='c2',t=now-D,title='Buying toothpaste',topic='shop',summary='You bought toothpaste and turned down a bag.',done=True,rec=None,items=[bag,card,eat],lines=[L(0,'them','봉투 필요하세요?','Do you need a bag?'),L(1,'me','아니요, 괜찮아요',"No, I'm fine",'en')])]
 co=dict(id='course',updated=now,**{'from':2},units=[dict(id='u1',title='Deciding what to eat',goal='Say what you fancy and agree on it.',icon='food',pattern=dict(name='-고 싶어: I want to',how='Put 고 싶어 after an action to say you want to do it. Add ? to ask a friend.',examples=[dict(ko='치킨 먹고 싶어',en='I want to eat chicken'),dict(ko='집에 가고 싶어',en='I want to go home')]),items=['what-eat','hungry','beer'],extra=[dict(id='x-any',side='say',label="Anything's good",ko='',en="Anything's good",words=[],reply=dict(ko='아무거나 좋아',en="Anything's good",words=[['아무거나','anything'],['좋아','is good']]))]),dict(id='u2',title='At the till',goal='Get through paying without switching to English.',icon='shop',pattern=None,items=['bag','card'],extra=[]),dict(id='u3',title='Making plans',goal='Say when you are free.',icon='time',pattern=None,items=[],extra=[dict(id='x-free',side='say',label='Are you free tomorrow?',ko='',en='Are you free tomorrow?',words=[],reply=dict(ko='내일 시간 있어?',en='Are you free tomorrow?',words=[]))])])
 def d(n):t=time.localtime(time.time()-n*86400);return time.strftime('%Y-%m-%d',t)
-seed=dict(convos={c['id']:{**c,'updated':now} for c in C},cards={'hungry':dict(id='hungry',step=2,due=0,ok=0)},course={'course':co},me={'me':dict(id='me',days={d(0):44,d(1):90,d(2):60},log={d(0):dict(rec=1,say=2)})},keys=dict(soniox='x',claude='y'),v3=1,voice=dict(n=100),set=dict(rr=True,partner=''))
+seed=dict(convos={c['id']:{**c,'updated':now} for c in C},cards={'hungry':dict(id='hungry',step=2,due=0,ok=0)},course={'course':co},me={'me':dict(id='me',days={d(0):44,d(1):90,d(2):60},log={d(0):dict(rec=1,say=2)})},keys=dict(soniox='x',claude='y'),v3=1,voice=dict(n=100),set=dict(rr=True,partner='',toured=True,path='mine'))
 async def claude(r):
     H={'access-control-allow-origin':'*','access-control-allow-headers':'*'}
     if r.request.method=='OPTIONS':return await r.fulfill(status=204,headers=H)
@@ -37,7 +37,7 @@ async def main():
      await pg.add_init_script(f"if(!localStorage['dj.v3'])Object.entries({json.dumps(seed,ensure_ascii=False)}).forEach(([k,v])=>localStorage['dj.'+k]=JSON.stringify(v))")
      n=[0]
      async def shot(k):
-       await pg.wait_for_timeout(350);await pg.screenshot(path=f'/tmp/k_{mode}_{k}.png');o=await pg.evaluate("[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&r.right>innerWidth+1&&!e.closest('.conf,.tray,svg')}).slice(0,3).map(e=>e.className+' '+e.textContent.slice(0,30))")
+       await pg.wait_for_timeout(350);await pg.screenshot(path=f'/tmp/k_{mode}_{k}.png');o=await pg.evaluate("[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&r.right>innerWidth+1&&!e.closest('.conf,.tray,.places,svg')}).slice(0,3).map(e=>e.className+' '+e.textContent.slice(0,30))")
        if o:print('OVERFLOW',mode,k,o)
      async def tap(a,x=''):await pg.locator(f'[data-a="{a}"]{x}').first.click()
      await pg.goto('http://localhost:8126/index.html');await pg.wait_for_timeout(900);await shot('home');await tap('poke');await shot('poke')
@@ -64,8 +64,8 @@ async def main():
          await tap('g','[data-ok="1"]')
        else:await tap('g','[data-ok="1"]')
        seen.add(kind)
-     await shot('finish');await tap('closePlay');await tap('tab','[data-k="listen"]');await tap('talk');await pg.wait_for_timeout(600);await shot('talk');await tap('closePlay')
-     await tap('openSet');await pg.evaluate("document.querySelector('#set section').scrollTop=1e5");await shot('set');await tap('closeSet');await tap('begin');await pg.wait_for_timeout(300);await shot('live')
+     await shot('finish');await tap('closePlay');await tap('tab','[data-k="ask"]');await tap('talk');await pg.wait_for_timeout(600);await shot('talk');await tap('closePlay')
+     await tap('tab','[data-k="listen"]');await tap('openSet');await pg.evaluate("document.querySelector('#set section').scrollTop=1e5");await shot('set');await tap('closeSet');await tap('tab','[data-k="listen"]');await tap('begin');await pg.wait_for_timeout(300);await shot('live')
      print(mode,'steps seen',sorted(seen),'errors',errs);await c.close()
   finally:srv.kill()
 asyncio.run(main())

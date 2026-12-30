@@ -20,3 +20,9 @@ No keys are in this code. The Soniox and Claude keys are typed into the app and 
 | `src/ko.js` | Romanisation, phonetics, text matching |
 
 `npm run build` makes `www/`. `npm test` plays a two-voice bilingual chat through the real microphone path with stand-in services. `test/group.py` does the same for four people at a distance, transcribing the app's own microphone output with a real Korean recogniser (models from sherpa-onnx, in `/tmp/asr`).
+
+## Beyond recording
+
+- `src/basics.js`: thirteen sentence shapes and the "Where are you going?" phrases. Works offline with no key.
+- Ask: a chat that follows the learner's own standing instruction. Falls back to the built-in phrases when Claude cannot be reached.
+- Korean age: distinct Korean words the learner can say from memory or said in recordings, set against rough child vocabulary sizes. For fun, not an assessment.
