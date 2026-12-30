@@ -1,0 +1,12 @@
+global.Ears=require("../src/ears.js").Ears;const fs=require('fs'),V=require('../src/voice.js');
+const f=p=>{const b=fs.readFileSync(p);return Float32Array.from(new Int16Array(b.buffer,b.byteOffset,b.length/2),v=>v/32768)};
+const x=f('/tmp/chat.pcm'),m=JSON.parse(fs.readFileSync('/tmp/chat.json')),prof=V.add(V.empty(),f('/tmp/enrol.pcm'));
+console.log('profile Hz',Math.exp(prof.p/prof.pn).toFixed(0),prof.n);
+m.forEach(l=>{const s=V.add(V.empty(),x.slice(l.start*16|0,l.end*16|0));console.log(l.who,'Hz',Math.exp(s.p/s.pn).toFixed(0),'frames',s.n,'dist',V.dist(prof,s)?.toFixed(2),l.text)});
+const sp=(idx)=>{const s={voice:V.empty(),en:0,ko:0};idx.forEach(i=>{V.add(s.voice,x.slice(m[i].start*16|0,m[i].end*16|0));s.en+=(m[i].text.match(/[a-z]/gi)||[]).length;s.ko+=(m[i].text.match(/[가-힣]/g)||[]).length*2});return s};
+const chk=(n,g,w)=>console.log(JSON.stringify(g)===JSON.stringify(w)?'ok  ':'FAIL',n,g);
+chk('no profile, first Korean line',V.whoIsMe({a:sp([0])},null),{a:'them'});
+chk('no profile, he answers in English',V.whoIsMe({a:sp([0]),b:sp([1])},null),{a:'them',b:'me'});
+chk('profile, he only speaks Korean',V.whoIsMe({a:sp([0,2]),b:sp([3])},prof),{a:'them',b:'me'});
+chk('profile, SHE speaks English, he Korean',V.whoIsMe({a:sp([6]),b:sp([3])},prof),{a:'them',b:'me'});
+chk('manual fix wins',V.whoIsMe({a:sp([0]),b:sp([1])},prof,{a:'me'}),{a:'me',b:'them'});

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1<!--fit-->">
+<title>Dojang Korean</title>
+<meta name="claude:search" content="A Korean learning app built from real conversations. One big red seal button starts listening. It shows both sides live in Korean and English, puts the Korean in brackets when you answer in English, suggests replies, then turns the chat into short speaking lessons. Yellow stamp-card look with three tabs. Live interpreter, bilingual transcript, phrase trainer.">
+<meta name="theme-color" content="#ffd93b">
+<!--pwa-->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* Idea: a Korean seal. The seal is the button; pressing it starts a chat, and finishing one stamps the card. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#151b18);--ink:light-dark(#17211b,#f3f5ee);--sub:light-dark(#55625a,#aab5ad);--card:light-dark(#eff2ec,#212a25);--line:light-dark(#d5dbd3,#38433c);--yel:#ffd93b;--ony:#17211b;--ysub:#514d29;--red:light-dark(#d5301a,#ff6a52);--rf:#d5301a;--btn:light-dark(#17211b,#f3f5ee);--onb:light-dark(#fff,#17211b);--top:env(safe-area-inset-top,0px);--bot:env(safe-area-inset-bottom,0px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans KR","Apple SD Gothic Neo",system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+h1,h2,h3{font-family:"Do Hyeon","IBM Plex Sans KR",sans-serif;font-weight:400;line-height:1.1;margin:0}h1{font-size:34px}h2{font-size:25px}h3{font-size:20px}p{margin:0}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;min-height:44px;text-align:left;touch-action:manipulation;transition:transform .12s}button:active{transform:scale(.97)}button:disabled{opacity:.45}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+input,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:10px 14px;width:100%;min-height:48px;-webkit-user-select:text;user-select:text}
+.sub{color:var(--sub);font-size:14px}.ko{font-weight:700;line-height:1.3;word-break:keep-all;overflow-wrap:anywhere}.rr{color:var(--sub);font-size:14px}.say{font-weight:500;overflow-wrap:anywhere}
+.btn{background:var(--btn);color:var(--onb);border-radius:16px;padding:12px 18px;font-weight:700;text-align:center;display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:54px}.btn.red{background:var(--rf);color:#fff}.btn.soft{background:var(--card);color:var(--ink)}
+.row{display:flex;gap:10px;align-items:center}.grow{flex:1}.stack{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:max-content;gap:12px}
+.ic{width:46px;height:46px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--card)}svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.card{background:var(--card);border-radius:20px;padding:16px}.note{background:var(--yel);color:var(--ony);border-radius:16px;padding:13px 15px;font-size:15px}
+.words{display:flex;flex-wrap:wrap;gap:6px}.words span{border:1px solid var(--line);border-radius:10px;padding:4px 9px;font-size:14px;line-height:1.3}.words b{display:block}
+main{flex:1;overflow-y:auto;width:100%}.wrap{max-width:640px;margin:0 auto;padding:calc(18px + var(--top)) 18px 32px;display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+nav{flex:none;display:flex;border-top:1px solid var(--line);background:var(--bg);padding-bottom:var(--bot)}nav button{flex:1;display:grid;justify-items:center;gap:1px;padding:8px 0 7px;font-size:13px;font-weight:500;color:var(--sub)}nav button[aria-current=page]{color:var(--ink);font-weight:700}nav button[aria-current=page] svg{color:var(--red)}
+#toast{position:fixed;left:16px;right:16px;top:calc(14px + var(--top));margin:auto;max-width:420px;background:var(--btn);color:var(--onb);border-radius:16px;padding:12px 16px;text-align:center;font-weight:500;z-index:19;pointer-events:none}#toast:empty,[hidden]{display:none!important}
+.item{display:flex;gap:12px;align-items:center;width:100%;padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
+.count{font:400 24px/1 "Do Hyeon";color:var(--red);width:38px;flex:none;text-align:center}.seal{width:46px;height:46px;flex:none;color:var(--red)}
+.pips{display:flex;gap:3px;margin-top:5px}.pips i{width:16px;height:5px;border-radius:3px;background:var(--line)}.pips i.on{background:var(--rf)}.bar{height:10px;border-radius:5px;background:var(--card);overflow:hidden}.bar i{display:block;height:100%;background:var(--rf);transition:width .35s}
+label.row{min-height:44px}input[type=checkbox]{width:24px;min-height:24px;accent-color:var(--rf);flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* home */
+.home{min-height:100%;display:flex;flex-direction:column;background:var(--yel);color:var(--ony)}.home .sub{color:var(--ysub)}
+.home>.head{padding:calc(16px + var(--top)) 18px 0;max-width:640px;width:100%;margin:0 auto}.home .ic{background:#fff}
+.press{flex:1;display:grid;place-content:center;justify-items:center;gap:12px;padding:14px 18px;text-align:center}
+.bigseal{width:min(56vw,30vh,230px);min-width:168px;aspect-ratio:1;border-radius:50%;background:#d5301a;color:#fff;display:grid;place-items:center;box-shadow:0 0 0 8px #ffd93b,0 0 0 13px #d5301a,0 12px 0 13px #a82311;position:relative;transition:transform .1s,box-shadow .1s}
+.bigseal:active{transform:translateY(9px);box-shadow:0 0 0 8px #ffd93b,0 0 0 13px #d5301a,0 3px 0 13px #a82311}.bigseal b{font:400 min(22vw,88px)/1 "Do Hyeon","IBM Plex Sans KR"}
+.press h2{margin-top:22px}
+.people{display:flex;gap:8px;overflow-x:auto;padding:0 18px 16px;scrollbar-width:none;scroll-snap-type:x proximity}.people::before,.people::after{content:"";margin:auto}.people button{flex:none;background:#fff;border-radius:23px;padding:9px 17px;font-weight:500;scroll-snap-align:center}.people button[aria-pressed=true]{background:#17211b;color:#fff}
+.sheet{background:var(--bg);color:var(--ink);border-radius:28px 28px 0 0;padding:20px 18px 22px}.sheet>div{max-width:604px;margin:0 auto}.sheet .sub{color:var(--sub)}
+/* live */
+#live,#play,#set,#show,#stamp{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;background:var(--bg)}
+#live header{background:var(--yel);color:var(--ony);padding:calc(10px + var(--top)) 16px 10px;display:flex;gap:12px;align-items:center}#live header .sub{color:var(--ysub)}
+.meter{display:flex;gap:3px;align-items:center;height:30px}.meter i{width:4px;height:100%;border-radius:2px;background:var(--rf);transform:scaleY(.12);transition:transform .09s}
+#talk{flex:1;overflow-y:auto;padding:18px 16px 10px}.log{display:flex;flex-direction:column;gap:16px;max-width:640px;width:100%;margin:0 auto;min-height:100%;justify-content:flex-end}#view .log{min-height:0}
+.ln{max-width:90%;align-self:flex-start}.ln.me{align-self:flex-end}.ln>.b{background:var(--card);border-radius:6px 20px 20px 20px;padding:11px 15px;display:block;width:100%}.ln.me>.b{background:var(--yel);color:var(--ony);border-radius:20px 6px 20px 20px}.ln.me .rr,.ln.me .b .sub{color:var(--ysub)}
+.ln .ko{font-size:21px}.ln .en{font-size:16px}.ln .said{font-size:17px;font-weight:500}.ln.me.saiden .ko{margin-top:5px}
+.tag{font-size:13px;color:var(--sub);min-height:30px;display:inline-flex;align-items:center;gap:5px;padding:0 4px}.ln.me .tag{float:right}.ln.me .tag+.b{clear:both}
+#live .log .ln:last-child .ko{font-size:27px}.hearing{opacity:.65}
+.tray{display:flex;gap:10px;overflow-x:auto;padding:10px 16px;scroll-snap-type:x mandatory;scrollbar-width:none;border-top:1px solid var(--line)}.tray>div{flex:0 0 84%;max-width:400px;scroll-snap-align:center;background:var(--card);border-radius:18px;padding:11px 12px 11px 15px;display:flex;gap:10px;align-items:center}.tray>div:only-child{flex-basis:100%;max-width:none}.tray .ko{font-size:20px}
+.dock{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 18px calc(12px + var(--bot));max-width:640px;width:100%;margin:0 auto}
+.mini{width:66px;height:66px;border-radius:50%;background:var(--rf);color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 0 0 4px var(--bg),0 0 0 7px var(--rf)}.mini.off{background:var(--bg);color:var(--red)}
+.fix{border:2px solid var(--rf);border-radius:18px;padding:11px 14px;align-self:flex-end;max-width:90%}
+.under{margin-top:-10px;max-width:90%;display:grid;gap:6px}.under.me{align-self:flex-end;justify-items:end}.more{font-size:14px;font-weight:500;text-decoration:underline;text-underline-offset:3px;color:var(--sub);padding:0 6px;min-height:36px}
+.cta{position:sticky;bottom:0;padding:12px 18px 14px;background:linear-gradient(transparent,var(--bg) 26%)}.cta .btn{max-width:604px;margin:0 auto}
+/* lesson */
+#play{z-index:6}#play header{padding:calc(10px + var(--top)) 16px 8px;display:flex;gap:12px;align-items:center;max-width:640px;width:100%;margin:0 auto}#play header .bar{flex:1}#play section,#set section{flex:1;overflow-y:auto;padding:14px 18px 20px;display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:max-content;gap:16px;align-content:start;max-width:640px;width:100%;margin:0 auto}
+#play footer{padding:10px 18px calc(16px + var(--bot));display:grid;grid-template-columns:minmax(0,1fr);gap:9px;max-width:640px;width:100%;margin:0 auto}#play footer.ok{background:light-dark(#dcf3e1,#1c3a27);max-width:none}#play footer.no{background:light-dark(#fde3dd,#43211b);max-width:none}#play footer>*{max-width:604px;width:100%;margin:0 auto}
+.big{font-size:31px}.hear{background:var(--yel);color:var(--ony);border-radius:24px;padding:24px;display:grid;justify-items:center;gap:10px;text-align:center;width:100%}.hear svg{width:52px;height:52px}
+.opt{border:2px solid var(--line);border-radius:16px;padding:13px 16px;width:100%;font-weight:500}.opt.ok{border-color:#2c8f4e;background:light-dark(#e2f4e6,#1c3a27)}.opt.no{border-color:var(--rf)}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;min-height:56px}.tile{background:var(--card);border-radius:13px;padding:8px 14px;font-size:22px;font-weight:700;min-width:48px;text-align:center;box-shadow:0 3px 0 var(--line)}.slot{border-bottom:3px solid var(--line);padding-bottom:10px}
+#set{z-index:7}#who{position:fixed;inset:0;z-index:16;background:rgba(10,16,13,.55);display:grid;place-items:center;padding:20px}
+.who{width:10px;height:10px;border-radius:50%;background:#d5301a}.w1{background:#2f7fd1}.w2{background:#2c8f4e}.w3{background:#9a55c4}.w4{background:#c27a00}#show{z-index:18;background:var(--yel);color:var(--ony);display:grid;place-content:center;gap:18px;padding:28px;text-align:center;width:100%}#show .ko{font-size:clamp(38px,12vw,80px)}
+/* stamp moment */
+#stamp{z-index:17;background:var(--yel);color:var(--ony);align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center;width:100%}
+.stamps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;background:#fff;border-radius:22px;padding:15px;width:100%;max-width:380px}.stamps i{aspect-ratio:1;border-radius:50%;border:2px dashed #b9b08a;display:grid;place-items:center;font:400 15px "Do Hyeon";color:#776f4d}.stamps i.on{border:0;color:#d5301a}.stamps svg{width:100%;height:100%}.stamps i.new{animation:st .5s .35s cubic-bezier(.3,1.5,.5,1) both}@keyframes st{from{transform:scale(3.4) rotate(-30deg);opacity:0}}
+</style>
+</head>
+<body>
+<main id="view"><div class="home"><div class="press"><h1>Dojang</h1><p>Opening</p></div></div></main>
+<nav id="nav"></nav>
+<div id="live" hidden></div><div id="play" hidden></div><div id="set" hidden></div><div id="who" hidden></div>
+<button id="stamp" data-a="hideStamp" hidden></button><button id="show" data-a="hideShow" hidden></button>
+<div id="toast" role="status"></div>
+<script src="ko.js"></script><script src="phrases.js"></script><script src="voice.js"></script><script src="ears.js"></script><script src="engine.js"></script><script src="app.js"></script>
+</body>
+</html>

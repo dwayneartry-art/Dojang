@@ -1,0 +1,17 @@
+{
+  "name": "dojang",
+  "version": "0.2.0",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "sync": "npm run build && cap sync ios",
+    "test": "python3 test/synth.py && node test/voice.test.cjs && node test/turns.test.cjs && python3 test/run.py"
+  },
+  "dependencies": {
+    "@capacitor/app": "^9.0.3",
+    "@capacitor/cli": "^9.2.1",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/haptics": "^9.0.0",
+    "@capacitor/ios": "^9.2.1"
+  }
+}

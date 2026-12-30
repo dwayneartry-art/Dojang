@@ -1,1 +1,19 @@
 # Dojang
+
+Learn Korean from your own conversations. One codebase, two ways to install it:
+
+- **Home Screen app**: `.github/workflows/web.yml` puts `www/` on GitHub Pages. Open the address in Safari, Share, Add to Home Screen, leave "Open as Web App" on.
+- **iPhone app**: `.github/workflows/iphone.yml` builds the Capacitor project in `ios/` on a cloud Mac. Start it by hand from the Actions tab. It uploads to TestFlight once these repository secrets exist: `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8` (App Store Connect API key, Admin role), `APPLE_TEAM_ID`. Create the app record first with bundle ID `com.paroi.dojang`.
+
+No keys are in this code. The Soniox and Claude keys are typed into the app and stay on the phone. Before giving the app to other people, move both keys behind a small server.
+
+| File | Job |
+|---|---|
+| `src/engine.js` | Microphone, live Korean and English, lines, second listen |
+| `src/ears.js` | Lifts faint and distant voices before they are sent for transcription |
+| `src/voice.js` | Works out which voice is yours, on the phone |
+| `src/app.js` | Screens, lessons, storage, Claude |
+| `src/phrases.js` | Ready-made shop phrases, people, sample chat |
+| `src/ko.js` | Romanisation, phonetics, text matching |
+
+`npm run build` makes `www/`. `npm test` plays a two-voice bilingual chat through the real microphone path with stand-in services. `test/group.py` does the same for four people at a distance, transcribing the app's own microphone output with a real Korean recogniser (models from sherpa-onnx, in `/tmp/asr`).
