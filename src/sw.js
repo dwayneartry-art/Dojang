@@ -1,5 +1,5 @@
 // Keeps the app opening instantly, and offline for lessons. New versions load in the background.
-const V = 'dojang-__VERSION__', FILES = ['./', 'index.html', 'app.js', 'engine.js', 'ears.js', 'recording.js', 'voice.js', 'phrases.js', 'basics.js', 'ways.js', 'say.js', 'mascot.js', 'ko.js', 'worklet.js', 'icon-192.png'];
+const V = 'dojang-__VERSION__', FILES = ['./', 'index.html', 'app.js', 'engine.js', 'ears.js', 'recording.js', 'voice.js', 'phrases.js', 'basics.js', 'ways.js', 'say.js', 'mascot.js', 'scene.js', 'ko.js', 'worklet.js', 'icon-192.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== V).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => { const u = new URL(e.request.url); if (e.request.method !== 'GET' || !(u.origin === location.origin || /fonts\.(googleapis|gstatic)\.com$/.test(u.hostname))) return;

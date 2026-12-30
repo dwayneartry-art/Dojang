@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1<!--fit-->">
@@ -121,7 +121,21 @@ mark{background:none;color:inherit;border-bottom:4px solid #d5301a}#swap .ko.big
 .ans{font-size:15px;margin-top:4px}
 .tour{justify-items:center;text-align:center;align-content:safe center!important}.tour h1{font-size:30px}.tour p{font-size:17px;max-width:420px}.tour>.ttogi{width:min(36vw,18vh,150px)}.tour .demo,.tour #swap,.tour .places{width:100%;max-width:420px;text-align:left}.tour .places>*{text-align:center}.demo{display:flex;flex-direction:column;gap:10px}
 .dots{display:flex;gap:7px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.dots i.on{width:26px;border-radius:5px;background:var(--rf)}#play header{min-height:64px}
-@media (max-height:700px){.him .ttogi{width:118px}.rec{min-height:72px}}
+/* the look: yellow stage, white sheets. In dark colours the same shapes go green-black. */
+:root{--stage:light-dark(#ffd93b,#10150f);--sink:light-dark(#17211b,#f3f5ee)}
+main{display:flex;flex-direction:column;background:var(--stage)}main>*{flex:1 0 auto;width:100%}main>.band{flex:none}
+.band{background:var(--stage);color:var(--sink);padding:calc(16px + var(--top)) 18px 18px;--sub:light-dark(#514d29,#aab5ad);--card:light-dark(#fff,#212a25)}.band>div{max-width:604px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}.band .seg{background:light-dark(rgba(255,255,255,.55),#212a25)}.band .bar{background:light-dark(rgba(255,255,255,.65),#212a25)}.band input{border-color:transparent;background:light-dark(#fff,#212a25)}
+.band+.wrap,.band+.askw,#set>section{background:var(--bg);border-radius:32px 32px 0 0;padding-top:24px;max-width:none}.band+.wrap>*,#set>section>*{max-width:604px;width:100%;margin-left:auto;margin-right:auto}.band+.askw>*{max-width:604px;width:100%;margin-left:auto;margin-right:auto}
+#set{background:var(--stage)}#live{background:light-dark(#ffd93b,#151b18)}#live header{padding-bottom:16px}#talk{background:var(--bg);border-radius:32px 32px 0 0}#live>:not(header):not(#talk){background:var(--bg);max-width:none}
+#play{background:var(--stage);color:var(--sink);--card:light-dark(#fff,#212a25);--sub:light-dark(#514d29,#aab5ad);--line:light-dark(rgba(23,33,27,.15),#38433c);--red:light-dark(#b3240f,#ff6a52)}
+#play .bar{background:light-dark(rgba(255,255,255,.7),#212a25);height:13px;border-radius:7px}#play .hero{background:light-dark(#fff,#ffd93b);color:#17211b}#play .hero .words span{background:light-dark(#f6f0dc,rgba(255,255,255,.55))}#play .hear{background:var(--card);color:var(--sink)}#play .heard{background:var(--card);border-width:3px;border-color:transparent}#play .heard.ok,#play .heard.und{border-color:#2c8f4e}#play .heard.near{border-color:light-dark(#17211b,#ffd93b)}#play .opt{background:var(--card);border-color:transparent}#play .opt.ok{border-color:#2c8f4e}#play .opt.no{border-color:#d5301a}#play .bub{box-shadow:none;background:light-dark(#fff,#2b352f)}#play .bub::after{box-shadow:none}#play section>.btn.soft,#play section .row>.btn.soft{background:var(--card)}
+#play footer,#play.paper section{--card:light-dark(#f4f1e6,#2b352f);--sub:light-dark(#55625a,#aab5ad);--line:light-dark(#d9d8cc,#38433c)}
+#play footer{background:light-dark(#fff,#1b231f);border-radius:32px 32px 0 0;padding-top:20px;max-width:none;position:relative;z-index:1}#play footer .btn.soft{background:var(--card)}#play footer .btn.red{box-shadow:0 5px 0 #a82311;margin-bottom:5px}#play footer .btn.red:active{transform:translateY(4px);box-shadow:0 1px 0 #a82311}#play footer .hear{background:light-dark(#ffd93b,#2b352f)}#play footer .they{background:var(--card)}
+#play.paper section{background:light-dark(#fff,#151b18);color:var(--ink);border-radius:32px 32px 0 0;max-width:none;padding-top:24px}#play.paper section>*{max-width:604px;width:100%;margin-left:auto;margin-right:auto}#play.paper section .hero{background:var(--yel)}#play.paper footer{border-radius:0;padding-top:10px;background:light-dark(#fff,#151b18)}
+#play section.scenic{padding:0;display:flex;flex-direction:column;max-width:none;overflow:hidden;margin-bottom:-34px}.scene{flex:1;min-height:0;position:relative}.place{display:block;width:100%;height:100%;overflow:visible}.awning{position:absolute;top:6px;left:0;width:100%;height:54px}#play footer:empty{display:none}.fin .xp{margin-top:8px}.scene .ttogi{width:auto}.over{padding:10px 18px 0;max-width:640px;width:100%;margin:0 auto}.lead{text-align:center;font-size:16px}.lead b{font-size:17px}#play footer .ask{font-size:32px;padding:2px 0 14px}.steam{animation:p 2.4s ease-in-out infinite}
+.tour .demo{background:light-dark(#fff,#1b231f);border-radius:24px;padding:16px;--card:light-dark(#f4f1e6,#2b352f)}#play footer h1,#play footer h1+p{text-align:center}#play footer h1{font-size:29px}#play footer h1+p{margin-bottom:8px}
+.fin .rr{opacity:.85}html.typing .band{display:none}html.typing .askw{border-radius:0;padding-top:calc(16px + var(--top))}
+@media (max-height:700px){.him .ttogi{width:118px}.rec{min-height:72px}.tour>.ttogi{width:104px}#play footer .ask{font-size:27px;padding-bottom:6px}}
 @media (prefers-reduced-motion:reduce){.conf{display:none}}
 </style>
 </head>
@@ -131,6 +145,6 @@ mark{background:none;color:inherit;border-bottom:4px solid #d5301a}#swap .ko.big
 <div id="live" hidden></div><div id="play" hidden></div><div id="set" hidden></div><div id="who" hidden></div>
 <button id="stamp" data-a="hideStamp" hidden></button><button id="show" data-a="hideShow" hidden></button>
 <div id="toast" role="status"></div>
-<script src="ko.js"></script><script src="phrases.js"></script><script src="basics.js"></script><script src="ways.js"></script><script src="mascot.js"></script><script src="voice.js"></script><script src="ears.js"></script><script src="engine.js"></script><script src="recording.js"></script><script src="say.js"></script><script src="app.js"></script>
+<script src="ko.js"></script><script src="phrases.js"></script><script src="basics.js"></script><script src="ways.js"></script><script src="mascot.js"></script><script src="scene.js"></script><script src="voice.js"></script><script src="ears.js"></script><script src="engine.js"></script><script src="recording.js"></script><script src="say.js"></script><script src="app.js"></script>
 </body>
 </html>

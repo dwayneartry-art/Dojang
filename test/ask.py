@@ -21,7 +21,7 @@ async def main():
     b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox','--use-fake-ui-for-media-stream','--use-fake-device-for-media-stream'])
     for mode,w,h in (('light',390,780),('dark',360,640)):
      c=await b.new_context(viewport={'width':w,'height':h},device_scale_factor=1.5,color_scheme=mode,permissions=['microphone']);pg=await c.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)));await pg.route('https://fonts.*/**',g['fonts']);await pg.route('https://api.anthropic.com/**',claude)
-     sd={**seed,'set':dict(rr=True,partner='')};await pg.add_init_script(f"if(!localStorage['dj.v3'])Object.entries({json.dumps(sd,ensure_ascii=False)}).forEach(([k,v])=>localStorage['dj.'+k]=JSON.stringify(v))")
+     sd={**seed,'set':dict(rr=True,partner='',dark=mode=='dark')};await pg.add_init_script(f"if(!localStorage['dj.v3'])Object.entries({json.dumps(sd,ensure_ascii=False)}).forEach(([k,v])=>localStorage['dj.'+k]=JSON.stringify(v))")
      async def shot(k):
        await pg.wait_for_timeout(300);await pg.screenshot(path=f'/tmp/a_{mode}_{k}.png');o=await pg.evaluate("[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&r.right>innerWidth+1&&!e.closest('.conf,.tray,.places,svg')}).slice(0,3).map(e=>e.className+' '+e.textContent.slice(0,30))")
        if o:print('OVERFLOW',mode,k,o)

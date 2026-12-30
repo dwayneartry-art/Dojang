@@ -28,6 +28,7 @@ async def main():
     for mode in ('light','dark'):
      c=await b.new_context(viewport={'width':390,'height':780},device_scale_factor=1.5,color_scheme=mode,permissions=['microphone']);pg=await c.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)));pg.on('console',lambda m:errs.append(m.text) if 'Content Security' in m.text else None)
      await pg.route('https://fonts.*/**',g['fonts']);await pg.route('https://api.anthropic.com/**',claude);await pg.route('https://api.soniox.com/v1/shared-voices**',g['soniox']);await pg.route('https://tts-rt.soniox.com/**',g['soniox']);await pg.route_web_socket('wss://stt-rt.soniox.com/**',ws)
+     seed['set']['dark']=mode=='dark'
      await pg.add_init_script(f"if(!localStorage['dj.v3'])Object.entries({json.dumps(seed,ensure_ascii=False)}).forEach(([k,v])=>localStorage['dj.'+k]=JSON.stringify(v))")
      async def tap(a,x=''):await pg.locator(f'[data-a="{a}"]{x}').first.click()
      async def shot(k):await pg.wait_for_timeout(300);await pg.screenshot(path=f'/tmp/m_{mode}_{k}.png')
@@ -44,7 +45,7 @@ async def main():
      await answer('이거 줘','casual');await nx();await answer('집에 들어가고 싶네요','ai');await nx();await answer('가요 집에','order');await nx();await answer('일해요','near');await tap('reveal');await shot('shown');await tap('g','[data-ok="0"]')
      await answer('한국어 배우고 있어요');await nx();await answer('How is this','english');await tap('g','[data-ok="1"]')
      for i in range(9):
-       if '“Please speak slowly”' in await pg.inner_text('#play .ask'):break
+       if 'Please speak slowly' in await pg.inner_text('#play .ask'):break
        await tap('reveal');await tap('g','[data-ok="1"]')
      await answer('말해, 천천히 주세요.','his');await nx();await tap('closePlay')
      cfg=[x[1] for x in J if x[0]=='cfg'];print('  recogniser told the answer:',any('이거 주세요' in x or '천천히 말해' in x for x in cfg));print('  Claude asked',len([x for x in J if x[0]=='judge']),'times');J.clear()
