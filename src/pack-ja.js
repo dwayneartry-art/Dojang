@@ -1,4 +1,5 @@
-PACKS.ja = { levels: '若葉^wakaba;常連^jouren;物知り^monoshiri;博士^hakase', age: y => y ? `${y}歳` : '赤ちゃん',
+PACKS.ja = { reads: '家帰りたい^ie kaeritai;何を召し上がりますか？^nani o meshiagarimasu ka?;どこ行くの？^doko iku no?;どちらに行かれますか？^dochira ni ikaremasu ka?;一緒に行こう^issho ni ikou;一緒に行きませんか？^issho ni ikimasen ka?;お手洗いはどちらですか？^otearai wa dochira desu ka?;分かんない^wakannai;もう一回お願いします^mou ikkai onegai shimasu;何食べたい？^nani tabetai?',
+ levels: '若葉^wakaba;常連^jouren;物知り^monoshiri;博士^hakase', age: y => y ? `${y}歳` : '赤ちゃん',
  cities: '東京,大阪,京都,札幌,福岡,名古屋,横浜,神戸,広島,仙台,奈良,金沢,那覇,沖縄,箱根,鎌倉,日光,熱海,小樽,函館,長崎,熊本,鹿児島,別府,高松,松山,岡山,新潟,富山,長野,軽井沢,渋谷,新宿,池袋,浅草,上野,銀座,秋葉原,原宿,六本木,品川,下北沢,中目黒,梅田,難波,心斎橋,道頓堀,嵐山,祇園,伏見稲荷,天神,博多,成田空港,羽田空港,関西空港,富士山',
  basics: [
   ['give', 'ください: please give me', 'Say the thing, then ください. It works in every shop, café and restaurant.', /ください|お願いします/, '{}ください^kudasai => {}, please', 'これ^kore=This one;それ^sore=That one;お水^omizu=Water;コーヒー一つ^koohii hitotsu=One coffee;レシート^reshiito=The receipt;袋^fukuro=A bag', `

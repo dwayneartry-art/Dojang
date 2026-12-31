@@ -6,7 +6,7 @@ const HINTS = (() => {
   const far = (a, b) => Math.hypot((a[0] - b[0]) * 111, (a[1] - b[1]) * 111 * Math.cos(a[0] * Math.PI / 180)); // kilometres
   const nearest = at => { const c = CITIES.filter(c => c.at).map(c => ({ ...c, km: far(at, c.at) })).sort((a, b) => a.km - b.km)[0]; return c?.km < 45 ? c : null; };
   // The area you are in, from OpenStreetMap's address lookup (one request, only after you have moved, rounded to about 100 metres).
-  const url = at => `https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=16&accept-language=${typeof LANG === 'undefined' ? 'ko' : LANG.code}&lat=${at[0].toFixed(3)}&lon=${at[1].toFixed(3)}`;
+  const url = at => `https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=16&accept-language=${typeof LANG === 'undefined' ? 'ko' : LANG.vx || LANG.code}&lat=${at[0].toFixed(3)}&lon=${at[1].toFixed(3)}`;
   const area = j => { const a = j?.address || {}; return [...new Set([a.province || a.state, a.city || a.town || a.county || a.municipality, a.borough || a.city_district || a.district, a.suburb || a.quarter || a.neighbourhood || a.village])].filter(Boolean).map(String).join(' ').slice(0, 80); };
   const bare = t => String(t).replace(/[.,!?~…"'“”。？！]/g, '').replace(/\s+/g, ' ').trim();
   const TAIL = /(에서|에게|한테|까지|부터|으로|이랑|하고|에|은|는|이|가|을|를|도|로|의|랑|만)$/;

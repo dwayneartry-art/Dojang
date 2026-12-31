@@ -33,7 +33,7 @@ No keys are in this code. The Soniox and Claude keys are typed into the app and 
 
 ## Languages
 
-Korean, Indonesian, Japanese, Spanish, Portuguese and English. In the code `ko` always means the language being learned and `en` the one already spoken.
+Korean, Japanese, Cantonese, Vietnamese, Thai, Indonesian, English, Spanish, French, Italian, German and Portuguese. Cantonese is sent to the listening service as Chinese (`sx`) and uses the phone's own voice (`noTts`). In the code `ko` always means the language being learned and `en` the one already spoken.
 
 - `src/lang.js`: which language is on, matching and marking for everything but Korean, Japanese readings, and `applyLang()`, which pours a pack over the Korean content before the app starts.
 - `src/pack-xx.js`: one file per language: basics, places, what people say to you, Ttogi's lines, sample chat. To add one, write a pack, add a line to `LANGS`, and list the file in `index.html`, `build.mjs` and `sw.js`. English is the other packs turned round.

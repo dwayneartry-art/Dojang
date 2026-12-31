@@ -1,6 +1,6 @@
 // Listening engine: microphone -> Soniox (Korean + English + speakers + translation in one stream) -> tidy turns.
 const RATE = 16000, LIVE = 'wss://stt-rt.soniox.com/transcribe-websocket';
-const PAIR = typeof LANG === 'undefined' ? ['ko', 'en'] : [LANG.code, OWN.code];
+const PAIR = typeof LANG === 'undefined' ? ['ko', 'en'] : [sxOf(LANG.code), sxOf(OWN.code)];
 const dial = (key, old) => old ? new WebSocket(LIVE) : new WebSocket(LIVE, ['soniox-api-key', key]); // the key goes with the connection. The old way (inside the first message) stops working on 15 January 2027
 class Turns { // turns the token stream into lines: a new line for a new speaker, a pause, or a new sentence in the other language
   constructor() { this.list = []; this.live = null; this.sess = 0; this.shift = 0; }
