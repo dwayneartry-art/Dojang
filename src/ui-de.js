@@ -44,4 +44,5 @@ Ttogi füttern | Sag eins laut auf {}, dann isst er es. Tippe zuerst, um es zu h
 In Korea isst man an Neujahr Reiskuchensuppe (떡국).
 Ein erfundenes Gespräch, es läuft von selbst.
 Diese üben | Person {} | Niemand hat etwas gesagt, darum wurde nichts gespeichert | Wenn ich {1} benutze, gib mir nur die Bedeutung. Wenn ich eine andere Sprache benutze, gib mir nur {2}. Keine Erklärungen, außer ich frage. | Gib mir die Übersetzung und dann einen kurzen Alltagssatz damit. | Gib mir die Übersetzung und erkläre dann in ein, zwei einfachen Sätzen, wie es funktioniert oder wann man es benutzt. | Frag mich ab. Gib mir immer ein Wort oder einen kurzen Ausdruck auf {1} aus dem, was ich lerne, warte auf meine Antwort auf {2}, sag mir, ob sie stimmt, und mach dann weiter.
+Startet | Mikrofon wird vorbereitet | Diese Aufnahme behalten? | Verwerfen | Weiter aufnehmen
 `;

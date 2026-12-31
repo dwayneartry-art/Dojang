@@ -6,7 +6,7 @@ async def main():
   try:
    async with async_playwright() as p:
     b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox','--use-fake-ui-for-media-stream','--use-fake-device-for-media-stream']);c=await b.new_context(viewport=dict(width=390,height=844),device_scale_factor=1.5,permissions=['microphone']);g=await c.new_page();g.on('pageerror',lambda e:bad.append('ERR '+str(e)))
-    await g.route(lambda u:'localhost' not in u and not u.startswith(('data:','blob:')),lambda r:r.abort());await g.route_web_socket('wss://stt-rt.soniox.com/**',lambda k:k.on_message(lambda m:k.send(json.dumps(dict(tokens=[],finished=True))) if m=='' else None))
+    await g.route(lambda u:'localhost' not in u and not u.startswith(('data:','blob:')),lambda r:r.abort());js=open('www/app.js').read();js=js.replace('const boot = d =>','window.__soon = () => { since = 1190; touched = Date.now(); }; const boot = d =>',1);await g.route('**/app.js*',lambda r:r.fulfill(status=200,content_type='text/javascript',body=js));await g.route_web_socket('wss://stt-rt.soniox.com/**',lambda k:k.on_message(lambda m:k.send(json.dumps(dict(tokens=[],finished=True))) if m=='' else None))
     async def load(S):await g.goto('http://localhost:8173/manifest.webmanifest');await g.evaluate("s=>{localStorage.clear();Object.entries(s).forEach(([k,v])=>localStorage['dj.'+k]=JSON.stringify(v))}",S);await g.goto('http://localhost:8173/index.html');await g.wait_for_timeout(400)
     def chk(n,ok,x=''):print('ok ' if ok else 'BAD',n,x);ok or bad.append(n)
     w=lambda ms=700:g.wait_for_timeout(ms);sig=lambda:g.evaluate(SIG);sy=lambda:g.evaluate("document.querySelector('#set section')?.scrollTop")
@@ -24,7 +24,7 @@ async def main():
     S=seed('ko','en');S['keys']=dict(soniox='',claude='');await load(S);await g.click('[data-a=openSetup]');await w(200);await g.reload();await w(600);chk('fetching a key from another app keeps the set-up step','SETUP' in await sig())
     S=seed('es','ko');S['set']['toured']=False;S={k:v for k,v in S.items() if 'convos' not in k};await load(S);chk('first time still starts with the tour','PLAY' in await sig())
     # hungry: he asks on the home screen, he never covers what you are doing
-    await load(seed('ko','en'));await g.click('#nav [data-k=learn]');await g.evaluate("since=1190");await g.evaluate("touched=Date.now()");await w(15500);chk('hungry does not interrupt',await sig()=='learn////////',await sig());await g.click('#nav [data-k=listen]');await w(200);chk('he asks at home instead',await g.locator('[data-a=feed]').count()>0)
+    await load(seed('ko','en'));await g.click('#nav [data-k=learn]');await g.evaluate("__soon()");await w(15500);chk('hungry does not interrupt',await sig()=='learn////////',await sig());await g.click('#nav [data-k=listen]');await w(200);chk('he asks at home instead',await g.locator('[data-a=feed]').count()>0)
     await b.close()
   finally:srv.kill()
   print('PROBLEMS',bad);sys.exit(bool(bad))

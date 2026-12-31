@@ -53,3 +53,9 @@ He grows with the learner's age in the language (`grown()`), wears headphones wh
 The app never moves you by itself. A language change, a new version, or the phone closing the app in the background restarts it, so `keepPlace()` stores the screen, scroll position and an open Settings page, and `boot` brings them back (for 15 minutes). `test/stay.py` covers this.
 
 A line can be spoken in a third language. `tongue()` in `engine.js` says which: `ko` is the language being learned, `en` the learner's own, `x-..` any other. Soniox only translates between the first two, so for a third one the words as spoken are kept in `src` and Claude fills in both the learned language and the learner's own. `test/tongue.py` and `test/tongue.test.cjs` cover this. `test/crawl.py` presses every button on every screen.
+
+## Speed
+
+`build.mjs` joins the source files into one `www/app.js` (plus `early.js`, the page, and only the packs for the two languages in use). Everything runs inside one function in `src/shell.js`, so `restart()` can swap in a fresh app for another language without reloading the page: listeners, timers and observers of the old one are switched off with it. Code outside functions must therefore use `addEventListener`, `document.addEventListener`, `setTimeout` and `setInterval` as usual (the shell takes them over), never `window.setTimeout`.
+
+Fonts are carried by the app (`src/fonts`, made with `tools/fonts.py`): the everyday letters sit inside the page, and the app draws once they are ready, so no other font is ever visible. Korean body text uses the phone's own Korean font. `test/speed.py` measures, `test/switch.py` checks language changes, `test/leave.py` checks the back arrow while recording.

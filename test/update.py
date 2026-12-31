@@ -8,7 +8,7 @@ async def main():
     try:
         async with async_playwright() as p:
             b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);c=await b.new_context();g=await c.new_page();await g.goto('http://localhost:8171/');await g.wait_for_timeout(2500);print('tour open:',await g.locator('.tour').count())
-            open('/tmp/upd/mascot.js','a').write('\nwindow.NEWVERSION=1;');open('/tmp/upd/sw.js','w').write(re.sub(r"dojang-\w+","dojang-next",old))
+            open('/tmp/upd/app.js','a').write('\nwindow.NEWVERSION=1;');open('/tmp/upd/sw.js','w').write(re.sub(r"dojang-\w+","dojang-next",old))
             await g.goto('http://localhost:8171/');await g.wait_for_timeout(3500);ok=await g.evaluate('window.NEWVERSION===1');print('new version showing by itself:',ok);assert ok;await b.close()
     finally:srv.kill()
 asyncio.run(main())

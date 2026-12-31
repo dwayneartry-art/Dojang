@@ -26,10 +26,10 @@ class Turns { // turns the token stream into lines: a new line for a new speaker
 class Engine {
   constructor(o) { this.o = o; this.turns = new Turns(); this.turns.sess = o.sess || 0; this.pcm = []; this.total = 0; this.queue = []; this.speakers = {}; this.on = false; this.level = 0; this.floor = .001; this.voice = 0; this.seen = {}; this.ears = new Ears(RATE); this.gone = 0; }
   async start() { // the audio context must be made inside the tap, before the permission question
-    const AC = window.AudioContext || window.webkitAudioContext; this.ctx = new AC(); this.ctx.resume?.(); this.dead = false;
+    const AC = window.AudioContext || window.webkitAudioContext; this.ctx = new AC(); this.ctx.resume?.(); this.dead = false; const tap = this.ctx.audioWorklet.addModule('worklet.js'); tap.catch(() => {}); // fetched while the microphone wakes up
     try { this.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }); }
     catch (e) { this.ctx.close(); throw { code: e.name === 'NotFoundError' ? 'audio-capture' : 'not-allowed' }; }
-    this.mic = this.stream.getAudioTracks()[0]?.label || ''; await this.ctx.resume(); await this.ctx.audioWorklet.addModule('worklet.js');
+    this.mic = this.stream.getAudioTracks()[0]?.label || ''; await this.ctx.resume(); await tap;
     this.node = new AudioWorkletNode(this.ctx, 'tap'); this.src = this.ctx.createMediaStreamSource(this.stream); this.src.connect(this.node);
     const mute = this.ctx.createGain(); mute.gain.value = 0; this.node.connect(mute).connect(this.ctx.destination);
     this.node.port.onmessage = e => this.audio(e.data); this.on = true; Promise.race([this.o.wait, new Promise(r => setTimeout(r, this.o.wait ? 1500 : 0))]).catch(() => {}).then(() => this.on && this.connect()); // sound is kept while it finds out where you are

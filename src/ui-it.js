@@ -44,4 +44,5 @@ Dai da mangiare a Ttogi | Dinne uno ad alta voce in {} e lo mangia. Toccalo prim
 In Corea a Capodanno si mangia la zuppa di gnocchi di riso (떡국).
 Una conversazione inventata, va avanti da sola.
 Esercitati con queste | Persona {} | Nessuno ha parlato, quindi non è stato salvato nulla | Quando uso {1}, dammi solo il significato. Quando uso un'altra lingua, dammi solo {2}. Niente spiegazioni, a meno che non le chieda. | Dammi la traduzione, poi una breve frase di tutti i giorni che la usa. | Dammi la traduzione, poi spiega in una o due frasi semplici come funziona o quando si usa. | Interrogami. Dammi una parola o frase breve alla volta in {1} tra quelle che sto imparando, aspetta la mia risposta in {2}, dimmi se è giusta e passa alla prossima.
+Avvio | Preparo il microfono | Tenere questa registrazione? | Buttala via | Continua a registrare
 `;

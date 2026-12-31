@@ -44,4 +44,5 @@ Dar comida ao Ttogi | Diga uma em voz alta em {} e ele come. Toque antes para ou
 Na Coreia se come sopa de bolo de arroz (떡국) no Ano Novo.
 Uma conversa inventada, que toca sozinha.
 Praticar estas | Pessoa {} | Ninguém falou nada, então nada foi salvo | Quando eu usar {1}, me dê só o significado. Quando eu usar qualquer outro idioma, me dê só o {2}. Sem explicações, a não ser que eu peça. | Me dê a tradução e depois uma frase curta do dia a dia que use isso. | Me dê a tradução e depois explique em uma ou duas frases simples como funciona ou quando usar. | Me faça um quiz. Me dê uma palavra ou frase curta em {1} por vez, do que estou aprendendo, espere meu {2}, diga se está certo e passe para a próxima.
+Iniciando | Preparando o microfone | Guardar esta gravação? | Descartar | Continuar gravando
 `;

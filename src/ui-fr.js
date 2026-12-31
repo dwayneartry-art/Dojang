@@ -44,4 +44,5 @@ Nourrir Ttogi | Dis-en un à voix haute en {} et il le mange. Touche-le d'abord 
 En Corée, on mange la soupe de gâteaux de riz (떡국) au Nouvel An.
 Une conversation inventée, qui défile toute seule.
 S'entraîner avec ces phrases | Personne {} | Personne n'a parlé, donc rien n'a été enregistré | Quand j'utilise {1}, donne-moi seulement le sens. Quand j'utilise une autre langue, donne-moi seulement {2}. Pas d'explications sauf si je demande. | Donne-moi la traduction, puis une courte phrase de tous les jours qui l'utilise. | Donne-moi la traduction, puis explique en une ou deux phrases simples comment ça marche ou quand l'utiliser. | Interroge-moi. Donne-moi un mot ou une courte expression à la fois ({1}), parmi ce que j'apprends, attends ma réponse ({2}), dis-moi si c'est juste, puis passe au suivant.
+Démarrage | Préparation du micro | Garder cet enregistrement ? | Le jeter | Continuer d'enregistrer
 `;
