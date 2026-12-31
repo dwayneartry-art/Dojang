@@ -28,10 +28,10 @@ async def main():
      async def tap(a,x='',n=0):await pg.locator(f'[data-a="{a}"]{x}').nth(n).click()
      async def say(t):await pg.fill('#askin',t);await pg.press('#askin','Enter');await pg.wait_for_timeout(500)
      await pg.goto('http://localhost:8129/index.html');await pg.wait_for_timeout(700)
-     for i in range(6):
+     for i in range(7):
        await shot(f'tour{i}')
-       if i==3:await tap('swap','',1);print('swap in tour:',(await pg.inner_text('#play #swap .hero')).replace('\n',' | '))
-       if i<5:await tap('tourGo','[data-d="1"]')
+       if i==4:await tap('swap','',1);print('swap in tour:',(await pg.inner_text('#play #swap .hero')).replace('\n',' | '))
+       if i<6:await tap('tourGo','[data-d="1"]')
      await tap('tourCheck');await shot('check')
      for i in range(3):
        if i==1:await tap('reveal');await shot('check_over');await tap('g','[data-ok="0"]')

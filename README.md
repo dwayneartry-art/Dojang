@@ -30,3 +30,12 @@ No keys are in this code. The Soniox and Claude keys are typed into the app and 
 - `src/ways.js`: other natural ways to say each built-in phrase (casual, polite, extra polite, slang) and the marking. An answer is right, understood with a tip, or not there yet. Word order at the front of a sentence is free; the action has to stay whole and last. Claude is asked only when the phone cannot tell.
 - `src/say.js`: Korean woman's voice from Soniox text to speech, kept on the phone after the first time. Falls back to the phone's own voice.
 - Look: yellow stage, white reading sheets, light by default (Dark colours is a setting). `src/scene.js` draws the little places behind Ttogi.
+
+## Languages
+
+Korean, Indonesian, Japanese, Spanish, Portuguese and English. In the code `ko` always means the language being learned and `en` the one already spoken.
+
+- `src/lang.js`: which language is on, matching and marking for everything but Korean, Japanese readings, and `applyLang()`, which pours a pack over the Korean content before the app starts.
+- `src/pack-xx.js`: one file per language: basics, places, what people say to you, Ttogi's lines, sample chat. To add one, write a pack, add a line to `LANGS`, and list the file in `index.html`, `build.mjs` and `sw.js`. English is the other packs turned round.
+- Each language stores its chats and progress under its own prefix (`dj.es.convos`); Korean keeps the original names. Backups carry all of them.
+- `test/langs.py` goes through each one like a new tester, `test/marks.langs.cjs` checks the marking, `test/langbackup.py` the backup.
