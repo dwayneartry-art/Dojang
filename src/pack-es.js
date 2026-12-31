@@ -201,4 +201,11 @@ PACKS.es = { levels: 'Brote;Cliente fijo;Genio;Experto', age: y => y ? `${y} añ
   ¡Hola! Soy Ttogi. ¡Hoy también practicamos juntos!
   ¿Qué quieres comer?
   Quiero pollo
-  Estoy cansado` };
+  Estoy cansado
+  ¿No tienes hambre? ¡Yo sí!
+  ¡Ñam! ¡Qué rico!
+  ¡Ya estás aquí! Te esperaba
+  ¡Feliz Año Nuevo!
+  ¡Elige uno!
+  ¡Ropa nueva! ¿Qué tal?
+  ¡Mira cuánto he crecido!` };

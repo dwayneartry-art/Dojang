@@ -33,7 +33,7 @@ const LCODE = typeof window !== 'undefined' && !window.claude ? (LANGS[LSET.lang
 const OCODE = MINE !== LCODE ? MINE : LCODE === 'en' ? 'es' : 'en', OWN = { code: OCODE, ...LANGS[OCODE] }, isStock = LCODE === 'ko' && OCODE === 'en';
 const PACKS = {}, isKo = LCODE === 'ko', SCRIPT = { ko: /[가-힣]/, ja: /[\u3040-\u30ff\u3400-\u9fff]/, yue: /[\u3400-\u9fff]/, th: /[\u0e00-\u0e7f]/ }[LCODE] || /\p{L}/u, RUN = { ja: /[\u3040-\u30ff\u3400-\u9fff]+/g, yue: /[\u3400-\u9fff]+/g, th: /[\u0e00-\u0e7f]+/g }[LCODE];
 // Ttogi's lines that sit in the screens themselves, after the ones in mascot.js. Packs list their own in this order.
-const MORE = ['듣고 있어', '와, 많이 아네!', '좋은 시작이야!', '괜찮아, 처음부터 하자', '뭐든 물어봐!', '안녕! 나는 똑이야', '같이 들어 보자', '어디 가?', '시작하자!', '첫 대화 녹음해 보자!', '오랜만이야! 반가워', '아까 한 말, 같이 배워 보자', '매일 하네! 대단해', '아직 조용하네', '여기서 배워 보자', '기초 끝!', '대화가 필요해!', '다 했어! 또 녹음해 줘', '안녕! 나는 똑이야. 오늘도 같이 연습하자!', '뭐 먹고 싶어?', '치킨 먹고 싶어', '피곤해요'];
+const MORE = ['듣고 있어', '와, 많이 아네!', '좋은 시작이야!', '괜찮아, 처음부터 하자', '뭐든 물어봐!', '안녕! 나는 똑이야', '같이 들어 보자', '어디 가?', '시작하자!', '첫 대화 녹음해 보자!', '오랜만이야! 반가워', '아까 한 말, 같이 배워 보자', '매일 하네! 대단해', '아직 조용하네', '여기서 배워 보자', '기초 끝!', '대화가 필요해!', '다 했어! 또 녹음해 줘', '안녕! 나는 똑이야. 오늘도 같이 연습하자!', '뭐 먹고 싶어?', '치킨 먹고 싶어', '피곤해요', '배고프지 않아? 나 배고파!', '냠냠! 맛있다!', '왔구나! 기다렸어', '새해 복 많이 받아!', '골라 봐!', '새 옷이다! 어때?', '나 많이 컸지?'];
 const SAID = {}, tk = t => SAID[t] || t; // a line of Ttogi's in the language you are learning
 
 /* ---------- reading aid for Japanese: known words first, then kana, and Claude for anything left ---------- */

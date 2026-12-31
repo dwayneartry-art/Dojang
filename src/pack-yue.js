@@ -203,4 +203,11 @@ PACKS.yue = { reads: '要兩個呢啲，唔該^jiu loeng go ni di, m goi;食咩�
   哈囉！我係 Ttogi。今日又一齊練習啦！^haa lou! ngo hai Ttogi. gam jat jau jat cai lin zaap laa!
   想食乜嘢？^soeng sik mat je?
   我想食雞^ngo soeng sik gai
-  我好攰^ngo hou gui` };
+  我好攰^ngo hou gui
+  你唔肚餓咩？我好餓呀！^nei m tou ngo me? ngo hou ngo aa!
+  好好食！^hou hou sik!
+  你嚟喇！我等咗你好耐^nei lei laa! ngo dang zo nei hou noi
+  新年快樂！^san nin faai lok!
+  揀一個！^gaan jat go!
+  新衫呀！靚唔靚？^san saam aa! leng m leng?
+  我大個咗喇！^ngo daai go zo laa!` };

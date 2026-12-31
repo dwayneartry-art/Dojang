@@ -202,4 +202,11 @@ PACKS.id = { levels: 'Tunas;Langganan;Si pintar;Ahli', age: y => y ? `${y} tahun
   Hai! Aku Ttogi. Latihan bareng lagi hari ini, yuk!
   Mau makan apa?
   Mau ayam
-  Saya capek` };
+  Saya capek
+  Nggak lapar? Aku lapar!
+  Nyam! Enak banget!
+  Kamu datang! Aku nungguin
+  Selamat Tahun Baru!
+  Pilih satu!
+  Baju baru! Gimana?
+  Aku udah besar, kan?` };

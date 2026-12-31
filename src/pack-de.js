@@ -201,4 +201,11 @@ PACKS.de = { levels: 'Keimling;Stammgast;Schlaukopf;Profi', age: y => y ? `${y} 
   Hallo! Ich bin Ttogi. Üben wir heute wieder zusammen!
   Was willst du essen?
   Ich will Hähnchen
-  Ich bin müde` };
+  Ich bin müde
+  Hast du keinen Hunger? Ich schon!
+  Mjam! Lecker!
+  Da bist du ja! Ich hab gewartet
+  Frohes neues Jahr!
+  Such dir was aus!
+  Neue Sachen! Wie seh ich aus?
+  Schau, wie groß ich bin!` };

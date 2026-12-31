@@ -26,4 +26,11 @@ PACKS.en = { levels: 'Sprout;Regular;Clever one;The expert', age: y => y ? `${y}
   Hi! I'm Ttogi. Let's practise together today too!
   What do you want to eat?
   I want chicken
-  I'm tired` };
+  I'm tired
+  Aren't you hungry? I'm hungry!
+  Yum! So tasty!
+  You're here! I waited for you
+  Happy New Year!
+  Pick one!
+  New clothes! How do I look?
+  Look how much I've grown!` };

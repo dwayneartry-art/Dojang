@@ -201,4 +201,11 @@ PACKS.pt = { levels: 'Broto;Freguês;Craque;Mestre', age: y => y ? `${y} ano${y 
   Oi! Eu sou o Ttogi. Vamos praticar juntos hoje também!
   O que você quer comer?
   Quero frango
-  Estou cansado` };
+  Estou cansado
+  Você não tá com fome? Eu tô!
+  Nham! Que delícia!
+  Você chegou! Eu tava esperando
+  Feliz Ano Novo!
+  Escolhe um!
+  Roupa nova! Que tal?
+  Olha como eu cresci!` };

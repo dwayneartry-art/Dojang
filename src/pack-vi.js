@@ -201,4 +201,11 @@ PACKS.vi = { levels: 'Mầm non;Khách quen;Lanh lợi;Chuyên gia', age: y => y
   Chào! Tôi là Ttogi. Hôm nay lại cùng luyện tập nhé!
   Muốn ăn gì?
   Tôi muốn ăn gà
-  Tôi mệt` };
+  Tôi mệt
+  Bạn không đói à? Tôi đói rồi!
+  Măm măm! Ngon quá!
+  Bạn đến rồi! Tôi chờ mãi
+  Chúc mừng năm mới!
+  Chọn một cái đi!
+  Quần áo mới! Đẹp không?
+  Tôi lớn rồi này!` };

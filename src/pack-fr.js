@@ -201,4 +201,11 @@ PACKS.fr = { levels: 'Pousse;Habitué;Petit génie;Expert', age: y => y ? `${y} 
   Salut ! Moi, c'est Ttogi. Aujourd'hui aussi, on s'entraîne ensemble !
   Tu veux manger quoi ?
   Je veux du poulet
-  Je suis fatigué` };
+  Je suis fatigué
+  T'as pas faim ? Moi, si !
+  Miam ! Trop bon !
+  Te voilà ! Je t'attendais
+  Bonne année !
+  Choisis !
+  Des habits neufs ! Ça me va ?
+  Regarde comme j'ai grandi !` };

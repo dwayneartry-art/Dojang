@@ -43,3 +43,7 @@ Korean, Japanese, Cantonese, Vietnamese, Thai, Indonesian, English, Spanish, Fre
 ## The app in the person's own language
 
 The first question is "What do you speak?", already set from the phone's language, and it can be changed under Settings, Language. The screens are written in English; `src/ui.js` swaps each piece of text for the one in `src/ui-xx.js` just before it is painted (same list, same order, `{}` for what the app fills in). Learning English, the meanings come from that language's own course. For any other pair, the meanings no course has yet are written once by Claude and kept on the phone. `python3 test/langs.py 'ko>en'` walks through as a Korean speaker learning English and lists any wording still in English.
+
+## Ttogi's life
+
+He grows with the learner's age in the language (`grown()`), wears headphones while recording, gets hungry after 20 minutes of use or at mealtimes (say a food out loud to feed him, `FOODS` in `src/mascot.js`), earns clothes (`OUTFITS` in `src/app.js`), has a first birthday pick, and dresses up from 1 to 3 January. He is never drawn with folds: they read as wrinkles. `python3 test/life.py` lives through all of it.

@@ -205,4 +205,11 @@ PACKS.ja = { reads: '家帰りたい^ie kaeritai;何を召し上がりますか�
   やあ！ぼくはトギ。今日も一緒に練習しよう！^yaa! boku wa togi. kyou mo issho ni renshuu shiyou!
   何食べたい？^nani tabetai?
   チキンが食べたい^chikin ga tabetai
-  疲れました^tsukaremashita` };
+  疲れました^tsukaremashita
+  お腹空かない？ぼくお腹空いた！^onaka sukanai? boku onaka suita!
+  もぐもぐ！おいしい！^mogu mogu! oishii!
+  来た！待ってたよ^kita! matteta yo
+  あけましておめでとう！^akemashite omedetou!
+  選んでみて！^erande mite!
+  新しい服だ！どう？^atarashii fuku da! dou?
+  大きくなったでしょ？^ookiku natta desho?` };

@@ -200,4 +200,11 @@ PACKS.it = { levels: 'Germoglio;Di casa;Genietto;Esperto', age: y => y ? `${y} a
   Ciao! Io sono Ttogi. Esercitiamoci insieme anche oggi!
   Cosa vuoi mangiare?
   Voglio il pollo
-  Sono stanco` };
+  Sono stanco
+  Non hai fame? Io sì!
+  Gnam! Buonissimo!
+  Eccoti! Ti aspettavo
+  Buon anno!
+  Scegline uno!
+  Vestiti nuovi! Come sto?
+  Guarda come sono cresciuto!` };

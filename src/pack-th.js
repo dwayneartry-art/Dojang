@@ -205,4 +205,11 @@ PACKS.th = { reads: 'เก็บตังค์^kep tang;ด้วย^duai;ค�
   หวัดดี! ฉันชื่อโตกี วันนี้มาฝึกด้วยกันอีกนะ!^wat di! chan chue toki wan ni ma fuek duai kan ik na!
   อยากกินอะไร?^yak kin arai?
   อยากกินไก่^yak kin kai
-  เหนื่อยครับ^nueai khrap` };
+  เหนื่อยครับ^nueai khrap
+  ไม่หิวเหรอ? ผมหิวแล้ว!^mai hio roe? phom hio laeo!
+  งั่มๆ! อร่อย!^ngam ngam! aroi!
+  มาแล้ว! รออยู่เลย^ma laeo! ro yu loei
+  สวัสดีปีใหม่!^sawatdi pi mai!
+  เลือกหนึ่งอย่าง!^lueak nueng yang!
+  เสื้อผ้าใหม่! เป็นไง?^suea pha mai! pen ngai?
+  โตขึ้นเยอะเลยใช่ไหม?^to khuen yoe loei chai mai?` };
