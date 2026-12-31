@@ -48,7 +48,7 @@ async def main():
             g=await page(aft,seed(ms(aft),260,2,pick='mic',age1=2))
             for i in range(84):
                 await g.mouse.click(5,790) if i%4==0 else None;await g.clock.run_for(15000)
-            print('after 21 minutes he asks:',await g.locator('.feed').count());await shot(g,'long');await g.locator('[data-a="feedEnd"]').first.click();await g.clock.run_for(300);print('and leaves you be:',await g.locator('.feed').count(),await g.locator('.life').count())
+            print('after 21 minutes he asks on the home screen, without covering it:',await g.locator('.feed').count(),await g.locator('.life[data-a="feed"]').count());await shot(g,'long');await g.locator('.life[data-a="feed"]').click();await g.clock.run_for(300);await g.locator('[data-a="feedEnd"]').first.click();await g.clock.run_for(300);print('and leaves you be:',await g.locator('.feed').count(),await g.locator('.life[data-a="feed"]').count())
         for L in (sys.argv[1:] or ['ko']):
             for say,want in ((SAYF[L],GOT[L]),('zzz qqq',None)):
                 g=await page(lunch,seed(ms(lunch),5,2,pick='mic',age1=1),L,say);

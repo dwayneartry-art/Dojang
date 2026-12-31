@@ -47,3 +47,9 @@ The first question is "What do you speak?", already set from the phone's languag
 ## Ttogi's life
 
 He grows with the learner's age in the language (`grown()`), wears headphones while recording, gets hungry after 20 minutes of use or at mealtimes (say a food out loud to feed him, `FOODS` in `src/mascot.js`), earns clothes (`OUTFITS` in `src/app.js`), has a first birthday pick, and dresses up from 1 to 3 January. He is never drawn with folds: they read as wrinkles. `python3 test/life.py` lives through all of it.
+
+## Staying in place, and any language in
+
+The app never moves you by itself. A language change, a new version, or the phone closing the app in the background restarts it, so `keepPlace()` stores the screen, scroll position and an open Settings page, and `boot` brings them back (for 15 minutes). `test/stay.py` covers this.
+
+A line can be spoken in a third language. `tongue()` in `engine.js` says which: `ko` is the language being learned, `en` the learner's own, `x-..` any other. Soniox only translates between the first two, so for a third one the words as spoken are kept in `src` and Claude fills in both the learned language and the learner's own. `test/tongue.py` and `test/tongue.test.cjs` cover this. `test/crawl.py` presses every button on every screen.

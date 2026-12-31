@@ -13,7 +13,7 @@ async def main():
             got=[await st()]
             for a,x in (('own','ja'),('own','ko'),('own','en'),('lang','ko')):
                 if x=='ko' and a=='lang' and (await g.evaluate('LANG.code'))=='ko':continue
-                await g.locator('[data-a="openSet"]').first.click();await g.locator(f'#set [data-a="{a}"][data-c="{x}"]').click();await g.wait_for_load_state('load');await g.wait_for_timeout(500);got.append(await st())
+                await g.locator('#set [data-a="closeSet"]').count() or await g.locator('[data-a="openSet"]').first.click();await g.locator(f'#set [data-a="{a}"][data-c="{x}"]').click();await g.wait_for_load_state('load');await g.wait_for_timeout(500);got.append(await st())
             for r in got:print(r)
             assert [r[:2] for r in got]==[['en','ko'],['ja','ko'],['ko','ja'],['en','ja'],['en','ko']] and got[0][3] and got[1][3] and got[-1][3] and got[-1][2]=='Record Ask Learn History' and not er,er
             print('ok');await b.close()
