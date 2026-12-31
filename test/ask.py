@@ -11,7 +11,7 @@ async def claude(r):
     if r.request.method=='OPTIONS':return await r.fulfill(status=204,headers=H)
     b=json.loads(r.request.post_data);p=b['messages'][0]['content']
     if 'their chat for looking up' not in p:return await g['claude'](r)
-    P.append((b['model'],p));q=re.findall(r'learner: (.*)',p)[-1]
+    P.append((b['model'],p));assert 'not the editor' in p and 'first card is always exactly what they asked for' in p and 'word for word' in p,'the ask prompt lets Claude change their words';q=re.findall(r'learner: (.*)',p)[-1]
     if MODE['fail']:return await r.fulfill(status=529,headers=H,json={})
     await asyncio.sleep(.25);await r.fulfill(status=200,headers=H,json=dict(content=[dict(type='text',text=json.dumps(ANS[q],ensure_ascii=False))]))
 async def main():

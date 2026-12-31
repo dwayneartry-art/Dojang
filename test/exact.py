@@ -27,6 +27,7 @@ async def ws(k):
 async def claude(r):
     if r.request.method=='OPTIONS':return await r.fulfill(status=204,headers=H)
     p=json.loads(r.request.post_data)['messages'][0]['content'];log['ai'].append(p)
+    assert not('interpret live' in p or 'transcript to learn from' in p) or 'not the editor' in p,'the live prompt lets Claude change their words'
     if 'interpret live' in p or 'transcript to learn from' in p: # a Claude that tries to rewrite everything
         rows=re.findall(r'^(\d+)\|(\S+)\|(\w+)\|(.*?)\|(.*?)(  <.*>)?$',p,re.M);o=dict(lines=[dict(i=int(i),who='them',said='ko',ko='완전히 다른 말' if s=='target' else '나 배고파',en='A SMOOTH SENTENCE' if s=='meaning' else 'true: '+k) for i,w,s,k,e,_ in rows],fix=[dict(i=0,ko='나 갈래.',en="I'm going.")],replies=[],words=['포항'],about='a trip',
            doubt=[dict(i=int(i),**{'from':'호랑이','to':'포항','en':'I want to go to Pohang.'}) for i,w,s,k,*_ in rows if '호랑이' in k]+[dict(i=0,**{'from':'갈래','to':'사과나무','en':'x'})])

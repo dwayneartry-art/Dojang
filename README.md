@@ -62,6 +62,8 @@ The words on a line are always the ones the listening service heard, live and af
 
 An open line to the listening service is charged even in silence, so pausing hangs up. After two minutes without a word (`Engine.QUIET`) it also hangs up by itself, and the phone listens for a voice on its own (`stirs`): three seconds of sound are held back so the first word is not lost. `test/exact.py`, `test/orders.test.cjs` and `test/wake.cjs` check all this.
 
+The same goes for what the learner says or types: `AS_SAID` in `src/app.js` is part of every translation request. Claude gives their words first, may say how they sound, and may offer another wording after that, but never in its place.
+
 ## Speed
 
 `build.mjs` joins the source files into one `www/app.js` (plus `early.js`, the page, and only the packs for the two languages in use). Everything runs inside one function in `src/shell.js`, so `restart()` can swap in a fresh app for another language without reloading the page: listeners, timers and observers of the old one are switched off with it. Code outside functions must therefore use `addEventListener`, `document.addEventListener`, `setTimeout` and `setInterval` as usual (the shell takes them over), never `window.setTimeout`.
