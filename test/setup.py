@@ -5,7 +5,7 @@ def ws(s):
     st={}
     def on(m):
         if isinstance(m,str) and m.startswith('{'):
-            k=json.loads(m)['api_key'];st['k']=k
+            assert 'api_key' not in m;pr=s.protocols() if callable(s.protocols) else s.protocols;k=pr[1];st['k']=k
             if k=='wrong':s.send('{"error_code":401,"error_message":"Invalid API key."}')
             if k=='empty':s.send('{"error_code":402,"error_message":"Organization balance exhausted."}')
         elif m=='' and st['k']=='good':s.send('{"tokens":[],"finished":true}')
