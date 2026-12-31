@@ -45,4 +45,5 @@ Na Coreia se come sopa de bolo de arroz (떡국) no Ano Novo.
 Uma conversa inventada, que toca sozinha.
 Praticar estas | Pessoa {} | Ninguém falou nada, então nada foi salvo | Quando eu usar {1}, me dê só o significado. Quando eu usar qualquer outro idioma, me dê só o {2}. Sem explicações, a não ser que eu peça. | Me dê a tradução e depois uma frase curta do dia a dia que use isso. | Me dê a tradução e depois explique em uma ou duas frases simples como funciona ou quando usar. | Me faça um quiz. Me dê uma palavra ou frase curta em {1} por vez, do que estou aprendendo, espere meu {2}, diga se está certo e passe para a próxima.
 Iniciando | Preparando o microfone | Guardar esta gravação? | Descartar | Continuar gravando
+Esperando | Continua quando alguém falar | Não está ouvindo. Toque em Retomar para continuar | Diga “Ttogi, para” para terminar ou “Ttogi, espera” para pausar. | Disseram {}? | Você disse {}? | Sim | Não | As palavras pontilhadas foram difíceis de ouvir. Toque na frase para ouvir de novo. | Pausar sozinho após dois minutos de silêncio
 `;

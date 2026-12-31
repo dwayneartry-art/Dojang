@@ -54,6 +54,14 @@ The app never moves you by itself. A language change, a new version, or the phon
 
 A line can be spoken in a third language. `tongue()` in `engine.js` says which: `ko` is the language being learned, `en` the learner's own, `x-..` any other. Soniox only translates between the first two, so for a third one the words as spoken are kept in `src` and Claude fills in both the learned language and the learner's own. `test/tongue.py` and `test/tongue.test.cjs` cover this. `test/crawl.py` presses every button on every screen.
 
+## Exactly what was heard
+
+The words on a line are always the ones the listening service heard, live and after the second listen. Claude translates and may *ask* ("Did they say 포항?", `wonder` in `src/app.js`); only a yes changes a word, and then it is remembered in `set.fixes`. A no is remembered in `set.nos`. Words the service was less than 60% sure of (`Turns.UNSURE`) get dots under them. The listener is told only names it could not know by itself: names of people, words you taught it, and names near you.
+
+"Ttogi, stop" and "Ttogi, pause" are in `src/orders.js`, in every language of the app. They need his name, and nothing after the order.
+
+An open line to the listening service is charged even in silence, so pausing hangs up. After two minutes without a word (`Engine.QUIET`) it also hangs up by itself, and the phone listens for a voice on its own (`stirs`): three seconds of sound are held back so the first word is not lost. `test/exact.py`, `test/orders.test.cjs` and `test/wake.cjs` check all this.
+
 ## Speed
 
 `build.mjs` joins the source files into one `www/app.js` (plus `early.js`, the page, and only the packs for the two languages in use). Everything runs inside one function in `src/shell.js`, so `restart()` can swap in a fresh app for another language without reloading the page: listeners, timers and observers of the old one are switched off with it. Code outside functions must therefore use `addEventListener`, `document.addEventListener`, `setTimeout` and `setInterval` as usual (the shell takes them over), never `window.setTimeout`.

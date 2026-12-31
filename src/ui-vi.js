@@ -45,4 +45,5 @@ Người Hàn ăn canh bánh gạo (떡국) vào năm mới.
 Cuộc trò chuyện dựng sẵn, tự chạy.
 Luyện những câu này | Người {} | Không có ai nói gì nên không lưu lại | Khi tôi dùng {1}, chỉ cho tôi nghĩa. Khi tôi dùng ngôn ngữ khác, chỉ cho tôi câu {2}. Không giải thích trừ khi tôi hỏi. | Cho tôi bản dịch, rồi một câu ngắn hằng ngày có dùng từ đó. | Cho tôi bản dịch, rồi giải thích bằng một hai câu đơn giản cách dùng hoặc khi nào dùng. | Đố tôi đi. Mỗi lần đưa một từ hoặc cụm ngắn bằng {1} trong những gì tôi đang học, đợi tôi trả lời bằng {2}, cho biết đúng hay sai rồi đưa câu tiếp theo.
 Đang bắt đầu | Đang chuẩn bị micro | Giữ bản ghi này? | Bỏ đi | Ghi tiếp
+Đang chờ | Tự tiếp tục khi có người nói | Không nghe nữa. Chạm Ghi tiếp để nghe lại | Nói “Ttogi, dừng lại” để kết thúc, hoặc “Ttogi, chờ chút” để tạm dừng. | Họ nói {} phải không? | Bạn nói {} phải không? | Đúng | Không | Từ có gạch chấm là từ khó nghe. Chạm vào câu để nghe lại. | Tự tạm dừng sau hai phút im lặng
 `;

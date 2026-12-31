@@ -39,6 +39,7 @@ const Voice = (() => {
     if (sc.length && sc[0].v > .7 && (sc.length < 2 || sc[0].v - sc[1].v > .25)) out[sc[0].i] = 'me';
     return out;
   }
-  return { empty, add, merge, dist, whoIsMe };
+  const tone = x => pitch(x, 0) || pitch(x, 500); // is somebody talking? A hum of a fan or a road has no pitch of its own
+  return { empty, add, merge, dist, whoIsMe, tone };
 })();
 if (typeof module !== 'undefined') module.exports = Voice;

@@ -1,4 +1,4 @@
-# The recogniser hears every 포항 as 호랑이, as it did on the phone. Checks what the app tells it, and how the words get put right.
+# The recogniser hears every 포항 as 호랑이, as it did on the phone. Checks what the app tells it, that it asks before changing a word, and that one yes puts them all right.
 import asyncio,json,re,subprocess,wave,sys
 import numpy as np
 from playwright.async_api import async_playwright
@@ -25,7 +25,7 @@ async def claude(r):
     if 'List names people say' in p:log['near']+=1;o=dict(names=['영일대해수욕장','죽도시장','포항역','호미곶','과메기','물회','Not Korean'])
     elif 'interpret live' in p:
         new=[(int(i),w,s,k,e) for i,w,s,k,e in re.findall(r'^(\d+)\|(\S+)\|(\w+)\|(.*?)\|(.*?)  <NEW>',p,re.M)];last=max([i for i,*_ in new] or [0])
-        if MODE=='claude':o=dict(lines=[dict(i=i,who=w,said=s,ko=k.replace('호랑이','포항') if last>=2 else k,en=e.replace('tiger','Pohang') if last>=2 else e) for i,w,s,k,e in new],replies=[],fix=[dict(i=0,ko='포항.',en='Pohang.'),dict(i=1,ko='사과나무 아래서 만나자',en='nonsense')] if last>=2 else [],words=['포항','KTX','영일대'],about='A trip to Pohang')
+        if MODE=='claude':o=dict(lines=[dict(i=i,who=w,said=s,ko=k,en='Pohang.' if '포항' in k else e) for i,w,s,k,e in new],replies=[],fix=[dict(i=0,ko='포항.',en='Pohang.')],doubt=[dict(i=i,**{'from':'호랑이','to':'포항','en':'Pohang.'}) for i in (0,1,3) if last>=2 and i<=last]+[dict(i=1,**{'from':'호랑이','to':'사과나무','en':'nonsense'})] if '호랑이' in p.split('Lines, oldest')[-1] else [],words=['포항','KTX','영일대'],about='A trip to Pohang')
         else:o=dict(lines=[dict(i=i,who=w,said=s,ko=k,en='Pohang.' if '포항' in k else e) for i,w,s,k,e in new],replies=[])
     elif 'transcript to learn from' in p:o=dict(lines=[])
     else:o=dict(title='Trip to Pohang',topic='travel',summary='x',items=[])
@@ -53,7 +53,9 @@ async def main():
     await tap('begin');await pg.wait_for_timeout(4200)
     if MODE=='pencil':
         await pg.wait_for_timeout(2500);await tap('flip');await pg.wait_for_timeout(200);await shot('fix');print('offers',await pg.locator('[data-a="fixPick"]').all_inner_texts());await pg.locator('[data-a="fixPick"][data-t="포항"]').click();await pg.locator('#fixform .btn').click();await pg.wait_for_timeout(700);print('after fix',await lines());assert all('호랑이' not in l[1] for l in await lines())
-    await pg.wait_for_timeout(8500);await shot('live');l=await lines();print('live',l);assert all('호랑이' not in x[1] and '사과' not in x[1] for x in l),'still tiger'
+    await pg.wait_for_timeout(8500);l=await lines()
+    if MODE=='claude':assert '호랑이.'==l[0][1],'a word was changed without asking';print('asks',(await pg.locator('.doubt').inner_text()).replace('\n',' '));await tap('yes');await pg.wait_for_timeout(900)
+    await shot('live');l=await lines();print('live',l);assert all('호랑이' not in x[1] and '사과' not in x[1] for x in l),'still tiger'
     g=log['cfg'][0];print('proto',await pg.evaluate("(()=>{const W=window.WebSocket;let a;window.WebSocket=function(u,p){a=p};dial('KEY');window.WebSocket=W;return a})()"),'key in message','api_key' in g);print('told',json.dumps(g['context']['general'],ensure_ascii=False),len(g['context']['terms']),'words, first',g['context']['terms'][:9]);assert 'api_key' not in g and '포항' in g['context']['terms'] and len(json.dumps(g['context'],ensure_ascii=False))<8000
     await tap('endLive');await pg.wait_for_timeout(3500);a=log['async_']['context'];print('second listen told',[x for x in a['general'] if x['key'] in('topic','location')],a['terms'][:4]);c0=await pg.evaluate("Object.values(JSON.parse(localStorage['dj.convos'])).map(c=>c.lines.map(x=>[x.ko,x.en,!!x.fixed]))");print('saved',c0)
     assert all('호랑이' not in x[0] and x[1] and '사과' not in x[0] for x in c0[0])

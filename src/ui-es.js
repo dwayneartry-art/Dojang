@@ -45,4 +45,5 @@ En Corea se come sopa de pastel de arroz (떡국) en Año Nuevo.
 Una charla inventada que avanza sola.
 Practicar estas | Persona {} | Nadie dijo nada, así que no se guardó nada | Cuando use {1}, dame solo el significado. Cuando use cualquier otro idioma, dame solo el {2}. Sin explicaciones, a menos que las pida. | Dame la traducción y luego una frase corta de todos los días que la use. | Dame la traducción y luego explica en una o dos frases sencillas cómo funciona o cuándo se usa. | Hazme un quiz. Dame una palabra o frase corta en {1} cada vez, de lo que estoy aprendiendo, espera mi {2}, dime si está bien y dame la siguiente.
 Empezando | Preparando el micrófono | ¿Guardar esta grabación? | Descartarla | Seguir grabando
+En espera | Sigue cuando alguien hable | No está escuchando. Toca Reanudar para seguir | Di “Ttogi, para” para terminar o “Ttogi, espera” para pausar. | ¿Dijo {}? | ¿Dijiste {}? | Sí | No | Las palabras con puntos se oyeron mal. Toca la frase para escucharla otra vez. | Pausar solo tras dos minutos de silencio
 `;

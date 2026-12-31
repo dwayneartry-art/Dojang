@@ -45,4 +45,5 @@ Orang Korea makan sup kue beras (떡국) saat Tahun Baru.
 Obrolan karangan, berjalan sendiri.
 Latih kalimat ini | Orang {} | Tidak ada yang bicara, jadi tidak ada yang disimpan | Kalau aku pakai {1}, beri artinya saja. Kalau aku pakai bahasa lain, beri {2}-nya saja. Tidak usah dijelaskan kecuali aku tanya. | Beri terjemahannya, lalu satu kalimat pendek sehari-hari yang memakainya. | Beri terjemahannya, lalu jelaskan dengan satu atau dua kalimat sederhana cara atau waktu memakainya. | Kuis aku. Beri satu kata atau frasa pendek dalam {1} dari yang sedang kupelajari, tunggu jawabanku dalam {2}, bilang benar atau tidak, lalu beri yang berikutnya.
 Memulai | Menyiapkan mikrofon | Simpan rekaman ini? | Buang saja | Lanjut merekam
+Menunggu | Lanjut saat ada yang bicara | Tidak mendengarkan. Ketuk Rekam lagi untuk mulai lagi | Bilang “Ttogi, berhenti” untuk selesai, atau “Ttogi, tunggu” untuk jeda. | Apa mereka bilang {}? | Apa kamu bilang {}? | Ya | Bukan | Kata bertitik-titik sulit didengar. Ketuk kalimatnya untuk mendengar lagi. | Jeda sendiri setelah dua menit hening
 `;
