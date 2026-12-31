@@ -35,7 +35,7 @@ const Voice = (() => {
     const said = ids.filter(i => fixed[i] === 'me'); if (said.length) return out;
     const sc = ids.filter(i => !fixed[i]).map(i => { const s = speakers[i], tot = s.en + s.ko, d = profile ? dist(profile, s.voice) : null; let v = 0;
       if (tot) v += 1.6 * (s.en / tot) * Math.min(1, tot / 12); if (d !== null) v += Math.min(2.5, Math.max(-2.5, 3.8 - d)); return { i, v, d }; }).sort((a, b) => b.v - a.v);
-    const own = sc.filter(x => speakers[x.i].en > 0); if (typeof isKo !== 'undefined' && !isKo && own.length === 1 && speakers[own[0].i].en >= 8 && sc.length > 1) { own[0].v += .5; sc.sort((a, b) => b.v - a.v); } // only one person used the learner's own language at all
+    const own = sc.filter(x => speakers[x.i].en > 0); if (typeof isStock !== 'undefined' && !isStock && own.length === 1 && speakers[own[0].i].en >= 8 && sc.length > 1) { own[0].v += .5; sc.sort((a, b) => b.v - a.v); } // only one person used the learner's own language at all
     if (sc.length && sc[0].v > .7 && (sc.length < 2 || sc[0].v - sc[1].v > .25)) out[sc[0].i] = 'me';
     return out;
   }

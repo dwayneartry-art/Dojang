@@ -39,3 +39,7 @@ Korean, Japanese, Cantonese, Vietnamese, Thai, Indonesian, English, Spanish, Fre
 - `src/pack-xx.js`: one file per language: basics, places, what people say to you, Ttogi's lines, sample chat. To add one, write a pack, add a line to `LANGS`, and list the file in `index.html`, `build.mjs` and `sw.js`. English is the other packs turned round.
 - Each language stores its chats and progress under its own prefix (`dj.es.convos`); Korean keeps the original names. Backups carry all of them.
 - `test/langs.py` goes through each one like a new tester, `test/marks.langs.cjs` checks the marking, `test/langbackup.py` the backup.
+
+## The app in the person's own language
+
+The first question is "What do you speak?", already set from the phone's language, and it can be changed under Settings, Language. The screens are written in English; `src/ui.js` swaps each piece of text for the one in `src/ui-xx.js` just before it is painted (same list, same order, `{}` for what the app fills in). Learning English, the meanings come from that language's own course. For any other pair, the meanings no course has yet are written once by Claude and kept on the phone. `python3 test/langs.py 'ko>en'` walks through as a Korean speaker learning English and lists any wording still in English.
