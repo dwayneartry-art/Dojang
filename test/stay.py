@@ -24,7 +24,7 @@ async def main():
     S=seed('ko','en');S['keys']=dict(soniox='',claude='');await load(S);await g.click('[data-a=openSetup]');await w(200);await g.reload();await w(600);chk('fetching a key from another app keeps the set-up step','SETUP' in await sig())
     S=seed('es','ko');S['set']['toured']=False;S={k:v for k,v in S.items() if 'convos' not in k};await load(S);chk('first time still starts with the tour','PLAY' in await sig())
     # hungry: he asks on the home screen, he never covers what you are doing
-    await load(seed('ko','en'));await g.click('#nav [data-k=learn]');await g.evaluate("__soon()");await w(15500);chk('hungry does not interrupt',await sig()=='learn////////',await sig());await g.click('#nav [data-k=listen]');await w(200);chk('he asks at home instead',await g.locator('[data-a=feed]').count()>0)
+    await load(seed('ko','en'));await g.click('#nav [data-k=learn]');await g.evaluate("__soon()");await w(15500);chk('hungry does not interrupt',await sig()=='learn////////',await sig());await g.click('#nav [data-k=listen]');await w(200);chk('he asks at home instead',await g.locator('.want[data-a=feed]').count()>0)
     await b.close()
   finally:srv.kill()
   print('PROBLEMS',bad);sys.exit(bool(bad))

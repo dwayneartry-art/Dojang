@@ -47,4 +47,5 @@ S'entraîner avec ces phrases | Personne {} | Personne n'a parlé, donc rien n'a
 Démarrage | Préparation du micro | Garder cet enregistrement ? | Le jeter | Continuer d'enregistrer
 En attente | Reprend quand quelqu'un parle | N'écoute plus. Touche Reprendre pour continuer | Dis « Ttogi, stop » pour terminer ou « Ttogi, attends » pour mettre en pause. | A-t-on dit {} ? | As-tu dit {} ? | Oui | Non | Les mots en pointillés étaient difficiles à entendre. Touche la phrase pour la réécouter. | Se mettre en pause après deux minutes de silence
 Micro coupé | Ouverture du micro | Entendu. Micro coupé | J'entends | Dis-le maintenant | Dis un aliment ou une boisson | Attends que ce soit rouge | Je cherche en cuisine | Dis un aliment à voix haute. Quelques idées : | Autres idées | Arrêter l'écoute | Touche et dis-le | Touche et dis un aliment | Un autre aliment | Un instant | Ça ne se mange pas. Essaie un aliment ou une boisson. | C'était en {}. En {}, on dit : | Ce n'est pas encore à son menu. Essaie un de ceux-ci. | Je n'ai rien entendu. Touche le bouton, attends le rouge, puis parle.
+Jouer avec Ttogi | Le nourrir | Lui parler | Affamé
 `;

@@ -47,4 +47,5 @@ Esercitati con queste | Persona {} | Nessuno ha parlato, quindi non è stato sal
 Avvio | Preparo il microfono | Tenere questa registrazione? | Buttala via | Continua a registrare
 In attesa | Riprende quando qualcuno parla | Non sta ascoltando. Tocca Riprendi per continuare | Di' “Ttogi, basta” per finire o “Ttogi, aspetta” per mettere in pausa. | Ha detto {}? | Hai detto {}? | Sì | No | Le parole punteggiate si sentivano male. Tocca la frase per riascoltarla. | Va in pausa da solo dopo due minuti di silenzio
 Microfono spento | Accendo il microfono | Sentito. Microfono spento | Sento | Dillo adesso | Di' un cibo o una bevanda | Aspetta che diventi rosso | Cerco in cucina | Di' un cibo ad alta voce. Qualche idea: | Altre idee | Smetti di ascoltare | Tocca e dillo | Tocca e di' un cibo | Un altro cibo | Un momento | Quello non si mangia. Prova con un cibo o una bevanda. | Era in {}. In {} si dice: | Non è ancora nel suo menù. Prova uno di questi. | Non ho sentito niente. Tocca il pulsante, aspetta il rosso e parla.
+Gioca con Ttogi | Dagli da mangiare | Parla con lui | Ha fame
 `;

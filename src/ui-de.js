@@ -47,4 +47,5 @@ Diese üben | Person {} | Niemand hat etwas gesagt, darum wurde nichts gespeiche
 Startet | Mikrofon wird vorbereitet | Diese Aufnahme behalten? | Verwerfen | Weiter aufnehmen
 Wartet | Macht weiter, sobald jemand spricht | Hört nicht zu. Tippe auf Fortsetzen | Sag „Ttogi, stopp“ zum Beenden oder „Ttogi, warte“ zum Pausieren. | Wurde {} gesagt? | Hast du {} gesagt? | Ja | Nein | Gepunktete Wörter waren schwer zu verstehen. Tippe auf den Satz, um ihn noch einmal zu hören. | Nach zwei Minuten Stille von selbst pausieren
 Mikrofon ist aus | Mikrofon startet | Gehört. Mikrofon ist aus | Ich höre | Sag es jetzt | Sag irgendein Essen oder Getränk | Warte, bis es rot wird | Ich schaue in der Küche nach | Sag irgendein Essen laut. Ein paar Ideen: | Andere Ideen | Nicht mehr zuhören | Tippen und sagen | Tippen und ein Essen sagen | Ein anderes Essen | Einen Moment | Das kann er nicht essen. Versuch ein Essen oder Getränk. | Das war {}. Auf {} sagt man: | Das steht noch nicht auf seiner Karte. Nimm eins von diesen. | Ich habe nichts gehört. Tippe auf den Knopf, warte auf Rot und sprich dann.
+Mit Ttogi spielen | Füttern | Mit ihm reden | Hungrig
 `;

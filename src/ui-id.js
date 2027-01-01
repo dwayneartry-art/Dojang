@@ -47,4 +47,5 @@ Latih kalimat ini | Orang {} | Tidak ada yang bicara, jadi tidak ada yang disimp
 Memulai | Menyiapkan mikrofon | Simpan rekaman ini? | Buang saja | Lanjut merekam
 Menunggu | Lanjut saat ada yang bicara | Tidak mendengarkan. Ketuk Rekam lagi untuk mulai lagi | Bilang “Ttogi, berhenti” untuk selesai, atau “Ttogi, tunggu” untuk jeda. | Apa mereka bilang {}? | Apa kamu bilang {}? | Ya | Bukan | Kata bertitik-titik sulit didengar. Ketuk kalimatnya untuk mendengar lagi. | Jeda sendiri setelah dua menit hening
 Mikrofon mati | Menyalakan mikrofon | Terdengar. Mikrofon mati | Yang terdengar | Ucapkan sekarang | Sebut makanan atau minuman apa saja | Tunggu sampai merah | Mencari di dapur | Sebut makanan apa saja. Beberapa ide: | Ide lain | Berhenti mendengarkan | Ketuk lalu ucapkan | Ketuk lalu sebut makanan | Makanan lain | Sebentar | Itu tidak bisa dimakan. Coba makanan atau minuman. | Itu {}. Dalam {} bilangnya: | Itu belum ada di menunya. Coba salah satu ini. | Tidak terdengar apa-apa. Ketuk tombolnya, tunggu merah, lalu bicara.
+Main dengan Ttogi | Beri makan | Ajak bicara | Lapar
 `;

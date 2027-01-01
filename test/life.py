@@ -36,19 +36,19 @@ async def main():
         ms=lambda s:int(datetime.fromisoformat(s).timestamp()*1000)
         aft,lunch,ny='2026-12-31T15:00:00','2026-12-31T12:20:00','2027-01-01T10:00:00'
         if len(sys.argv)<2:
-            g=await page(aft,{});await shot(g,'new');print('newborn home:',await g.locator('.life').count(),'cards')
+            g=await page(aft,{});await shot(g,'new');print('newborn home:',await g.locator('.next.life').count(),'cards',await g.locator('.withhim .life').count(),'always there')
             for w in (3,260,1010,1700,2300):
                 g=await page(aft,seed(ms(aft),w,2,pick='mic',age1=9));await shot(g,f'age{w}')
-            g=await page(aft,seed(ms(aft),5,3));t=await g.locator('.life').inner_text();await shot(g,'pick');print('card:',t.replace('\n',' | '),'bubble:',(await g.inner_text('#hi')).replace('\n',' | '));await g.locator('.life').click();await g.clock.run_for(200);await shot(g,'pick2')
+            g=await page(aft,seed(ms(aft),5,3));t=await g.locator('.next.life').inner_text();await shot(g,'pick');print('card:',t.replace('\n',' | '),'bubble:',(await g.inner_text('#hi')).replace('\n',' | '));await g.locator('.next.life').click();await g.clock.run_for(200);await shot(g,'pick2')
             await g.locator('[data-k="pencil"]').click();await g.clock.run_for(300);await shot(g,'picked');await g.locator('[data-a="closet"]').click();await g.clock.run_for(200);await shot(g,'closet');print('can wear:',await g.evaluate("[...document.querySelectorAll('.closet button:not([disabled])')].map(x=>x.dataset.k)"))
             await g.locator('.closet [data-k=""]').click();await g.locator('[data-a="closePlay"]').click();await g.reload();await g.clock.run_for(600);print('kept own clothes:',await g.evaluate("JSON.parse(localStorage['dj.me']).me.wear")=='')
-            g=await page(aft,seed(ms(aft),260,6,5,pick='mic',age1=1,got=['scarf'],xp=600));t=await g.locator('.life').inner_text();print('earned:',await g.evaluate("JSON.parse(localStorage['dj.me']).me.got"),'card:',t.replace('\n',' | '));await shot(g,'earned')
+            g=await page(aft,seed(ms(aft),260,6,5,pick='mic',age1=1,got=['scarf'],xp=600));t=await g.locator('.next.life').inner_text();print('earned:',await g.evaluate("JSON.parse(localStorage['dj.me']).me.got"),'card:',t.replace('\n',' | '));await shot(g,'earned')
             g=await page(ny,seed(ms(ny),260,2,pick='mic',age1=2));print('new year:',(await g.inner_text('#hi')).replace('\n',' | '));await shot(g,'ny');await g.locator('.life[data-a="feed"]').click();await g.clock.run_for(300);await shot(g,'nyfeed');print('new year soup:','떡국' in await g.inner_text('.feed'))
             g=await page(aft,{**seed(ms(aft),260,2,pick='mic',age1=2),'dj.seen':ms(aft)-4*86400000});await shot(g,'back1');await g.clock.run_for(2600);await shot(g,'back2');print('back:',(await g.inner_text('#hi')).replace('\n',' | '))
             g=await page(aft,seed(ms(aft),260,2,pick='mic',age1=2))
             for i in range(84):
                 await g.mouse.click(5,790) if i%4==0 else None;await g.clock.run_for(15000)
-            print('after 21 minutes he asks on the home screen, without covering it:',await g.locator('.feed').count(),await g.locator('.life[data-a="feed"]').count());await shot(g,'long');await g.locator('.life[data-a="feed"]').click();await g.clock.run_for(300);await g.locator('[data-a="feedEnd"]').first.click();await g.clock.run_for(300);print('and leaves you be:',await g.locator('.feed').count(),await g.locator('.life[data-a="feed"]').count())
+            print('after 21 minutes he asks on the home screen, without covering it:',await g.locator('.feed').count(),await g.locator('.want[data-a="feed"]').count());await shot(g,'long');await g.locator('.life[data-a="feed"]').click();await g.clock.run_for(300);await g.locator('[data-a="feedEnd"]').first.click();await g.clock.run_for(300);print('and leaves you be:',await g.locator('.feed').count(),await g.locator('.want[data-a="feed"]').count())
         for L in (sys.argv[1:] or ['ko']):
             for say,want in ((SAYF[L],GOT[L]),('zzz qqq',None)):
                 g=await page(lunch,seed(ms(lunch),5,2,pick='mic',age1=1),L,say);

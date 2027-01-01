@@ -49,6 +49,7 @@ Practise these | Person {} | Nothing was said, so nothing was saved | When I use
 Starting | Getting the microphone ready | Keep this recording? | Throw it away | Keep recording
 Waiting | Carries on when someone talks | Not listening. Tap Resume to carry on | Say “Ttogi, stop” to finish, or “Ttogi, pause” to pause. | Did they say {}? | Did you say {}? | Yes | No | Dotted words were hard to hear. Tap the line to listen again. | Pause by itself after two minutes of quiet
 Mic is off | Starting the mic | Got it. Mic is off | I hear | Say it now | Say any food or drink | Wait for the red light | Looking in the kitchen | Say any food out loud. Some ideas: | Other ideas | Stop listening | Tap and say it | Tap and say a food | Another food | One moment | He can't eat that. Try a food or a drink. | That was {}. In {} you say: | That isn't on his menu yet. Try one of these. | I didn't hear anything. Tap the button, wait for red, then speak.
+Play with Ttogi | Feed him | Talk to him | Hungry
 `;
 // seldom seen: shown in English until Claude has written them in the person's language
 const UI_TAIL = `

@@ -47,4 +47,5 @@ Luyện những câu này | Người {} | Không có ai nói gì nên không lư
 Đang bắt đầu | Đang chuẩn bị micro | Giữ bản ghi này? | Bỏ đi | Ghi tiếp
 Đang chờ | Tự tiếp tục khi có người nói | Không nghe nữa. Chạm Ghi tiếp để nghe lại | Nói “Ttogi, dừng lại” để kết thúc, hoặc “Ttogi, chờ chút” để tạm dừng. | Họ nói {} phải không? | Bạn nói {} phải không? | Đúng | Không | Từ có gạch chấm là từ khó nghe. Chạm vào câu để nghe lại. | Tự tạm dừng sau hai phút im lặng
 Micro đang tắt | Đang bật micro | Nghe rồi. Micro đã tắt | Tôi đang nghe thấy | Nói ngay bây giờ | Nói tên món ăn hoặc đồ uống bất kỳ | Đợi đến khi chuyển sang màu đỏ | Đang tìm trong bếp | Nói to tên món bất kỳ. Vài gợi ý: | Gợi ý khác | Ngừng nghe | Chạm rồi nói | Chạm rồi nói tên món | Món khác | Chờ một chút | Cậu ấy không ăn được thứ đó. Thử món ăn hoặc đồ uống nhé. | Đó là {}. Trong {} bạn nói: | Món đó chưa có trong thực đơn. Thử một trong các món này. | Tôi không nghe thấy gì. Chạm nút, đợi màu đỏ rồi nói.
+Chơi với Ttogi | Cho ăn | Trò chuyện | Đói
 `;

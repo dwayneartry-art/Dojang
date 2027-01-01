@@ -47,4 +47,5 @@ Practicar estas | Persona {} | Nadie dijo nada, así que no se guardó nada | Cu
 Empezando | Preparando el micrófono | ¿Guardar esta grabación? | Descartarla | Seguir grabando
 En espera | Sigue cuando alguien hable | No está escuchando. Toca Reanudar para seguir | Di “Ttogi, para” para terminar o “Ttogi, espera” para pausar. | ¿Dijo {}? | ¿Dijiste {}? | Sí | No | Las palabras con puntos se oyeron mal. Toca la frase para escucharla otra vez. | Pausar solo tras dos minutos de silencio
 Micrófono apagado | Encendiendo el micrófono | Entendido. Micrófono apagado | Oigo | Dilo ahora | Di cualquier comida o bebida | Espera a que se ponga rojo | Buscando en la cocina | Di cualquier comida en voz alta. Algunas ideas: | Otras ideas | Dejar de escuchar | Toca y dilo | Toca y di una comida | Otra comida | Un momento | Eso no se come. Prueba con una comida o una bebida. | Eso fue en {}. En {} se dice: | Eso aún no está en su menú. Prueba con una de estas. | No oí nada. Toca el botón, espera al rojo y habla.
+Juega con Ttogi | Darle de comer | Hablar con él | Con hambre
 `;
