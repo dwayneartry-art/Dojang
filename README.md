@@ -64,6 +64,10 @@ An open line to the listening service is charged even in silence, so pausing han
 
 The same goes for what the learner says or types: `AS_SAID` in `src/app.js` is part of every translation request. Claude gives their words first, may say how they sound, and may offer another wording after that, but never in its place.
 
+## Feeding Ttogi
+
+One state at a time, in `F.st`: ready, start, hear, think, eating, ate. The badge, the colour behind him and the button all follow it, and "Listening" only shows once the microphone really is open. It stops by itself after nine seconds without a word. `src/food.js` holds the menu and about thirty shapes that can be drawn in any colours, each in four stages from full to empty. A dish that is not on the menu goes to Claude once, which gives its name, a shape and colours; it is then kept in `dishes` on the phone. `test/feed.py` walks through all of it.
+
 ## Speed
 
 `build.mjs` joins the source files into one `www/app.js` (plus `early.js`, the page, and only the packs for the two languages in use). Everything runs inside one function in `src/shell.js`, so `restart()` can swap in a fresh app for another language without reloading the page: listeners, timers and observers of the old one are switched off with it. Code outside functions must therefore use `addEventListener`, `document.addEventListener`, `setTimeout` and `setInterval` as usual (the shell takes them over), never `window.setTimeout`.

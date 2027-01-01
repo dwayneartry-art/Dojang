@@ -57,7 +57,7 @@ async def main():
                 if want:await shot(g,f'feed_{L}')
                 await g.locator('[data-a="feedMic"]').click()
                 for _ in range(12):await g.wait_for_timeout(120);await g.clock.run_for(400)
-                ate=await g.locator('.feed .hero .ko').inner_text() if await g.locator('.feed .hero').count() else None
+                ate=await g.locator('.feed .hero .ko').first.inner_text() if await g.locator('.feed .hero').count() else None
                 if want:await shot(g,f'ate_{L}')
                 else:print('   not a food:',ate,(await g.locator('.feed .note').inner_text()) if await g.locator('.feed .note').count() else '-')
                 print(L,'said',say,'-> he ate',ate,'OK' if ate==want else 'WRONG')
