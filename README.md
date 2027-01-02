@@ -70,6 +70,12 @@ One state at a time, in `F.st`: ready, start, hear, think, eating, ate. The badg
 
 Feeding, talking and his clothes are always in the "Play with Ttogi" row on the home screen (`withHim`), in the same order. Anything new gets a badge there; one-off moments (first birthday pick, growing up) are cards below it and never take its place.
 
+## Translation in your ear
+
+`src/ear.js` says what other people say in the learner's own language, sentence by sentence, while the talk goes on. It uses the live translation, not Claude, because that is there first; only a third language, or a word the learner has put right, waits for Claude. The voice streams in over one connection and plays through the same sound engine that listens. It never says the learner's own words, orders to Ttogi, or anything after the headphones come out.
+
+An iPhone decides by itself where sound goes, and an open microphone can push it to the phone's speaker. So there is a switch (`set.ear`), a sound test that asks where the voice came out (`set.earBy`), and a choice of microphone (`set.earMic`). Headphones are only guessed from microphone names (`Ear.headset`). When the sound is out loud it stops listening while it talks (`earLoud`), and if it ever hears its own sentence it drops that line and switches to this by itself (`earEcho`). `test/ear.py` checks all of it, with pretend headphones.
+
 ## Speed
 
 `build.mjs` joins the source files into one `www/app.js` (plus `early.js`, the page, and only the packs for the two languages in use). Everything runs inside one function in `src/shell.js`, so `restart()` can swap in a fresh app for another language without reloading the page: listeners, timers and observers of the old one are switched off with it. Code outside functions must therefore use `addEventListener`, `document.addEventListener`, `setTimeout` and `setInterval` as usual (the shell takes them over), never `window.setTimeout`.
