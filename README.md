@@ -70,11 +70,14 @@ One state at a time, in `F.st`: ready, start, hear, think, eating, ate. The badg
 
 Feeding, talking and his clothes are always in the "Play with Ttogi" row on the home screen (`withHim`), in the same order. Anything new gets a badge there; one-off moments (first birthday pick, growing up) are cards below it and never take its place.
 
-## Translation in your ear
+## Saying the translation out loud
 
-`src/ear.js` says what other people say in the learner's own language, sentence by sentence, while the talk goes on. It uses the live translation, not Claude, because that is there first; only a third language, or a word the learner has put right, waits for Claude. The voice streams in over one connection and plays through the same sound engine that listens. It never says the learner's own words, orders to Ttogi, or anything after the headphones come out.
+One switch (`set.ear`), on the home screen and while recording. Switching it on at home starts listening at once. `src/ear.js` then says everything said in the other language in the learner's own, whoever said it. It uses the live translation, not Claude, because that is there first; only a third language, or a word the learner has put right, waits for Claude.
 
-An iPhone decides by itself where sound goes, and an open microphone can push it to the phone's speaker. So there is a switch (`set.ear`), a sound test that asks where the voice came out (`set.earBy`), and a choice of microphone (`set.earMic`). Headphones are only guessed from microphone names (`Ear.headset`). When the sound is out loud it stops listening while it talks (`earLoud`), and if it ever hears its own sentence it drops that line and switches to this by itself (`earEcho`). `test/ear.py` checks all of it, with pretend headphones.
+- **Headphones:** each sentence is said as soon as it is translated, through the sound engine that is listening, and it goes on listening.
+- **No headphones:** an iPhone plays through the quiet earpiece while a microphone is open. So it takes turns (`Ear.air`, `Engine.mute`, `Engine.unmute`): waits until they stop, lets go of the microphone, says it on the loudspeaker through a plain `<audio>`, and listens again.
+
+Headphones are only guessed from microphone names (`Ear.headset`). Settings has a sound test for phones where the guess is wrong (`set.earBy`, `set.earSeen`, `set.earMic`). If it ever hears its own sentence it drops that line and starts taking turns (`earEcho`). `test/ear.py` checks it with pretend headphones and a pretend iPhone sound system.
 
 ## Speed
 
