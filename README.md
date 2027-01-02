@@ -77,6 +77,8 @@ One switch (`set.ear`), on the home screen and while recording. Switching it on 
 - **Headphones:** each sentence is said as soon as it is translated, through the sound engine that is listening, and it goes on listening.
 - **No headphones:** an iPhone plays through the quiet earpiece while a microphone is open. So it takes turns (`Ear.air`, `Engine.mute`, `Engine.unmute`): waits until they stop, lets go of the microphone, says it on the loudspeaker through a plain `<audio>`, and listens again.
 
+Every address the app calls must also be in the `csp` list in `build.mjs`, or the browser blocks it silently; `test/doors.test.cjs` checks that.
+
 Headphones are only guessed from microphone names (`Ear.headset`). Settings has a sound test for phones where the guess is wrong (`set.earBy`, `set.earSeen`, `set.earMic`). If it ever hears its own sentence it drops that line and starts taking turns (`earEcho`). `test/ear.py` checks it with pretend headphones and a pretend iPhone sound system.
 
 ## Speed
