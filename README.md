@@ -75,11 +75,19 @@ Feeding, talking and his clothes are always in the "Play with Ttogi" row on the 
 One switch (`set.ear`), on the home screen and while recording. Switching it on at home starts listening at once. `src/ear.js` then says everything said in the other language in the learner's own, whoever said it. It uses the live translation, not Claude, because that is there first; only a third language, or a word the learner has put right, waits for Claude.
 
 - **Headphones:** each sentence is said as soon as it is translated, through the sound engine that is listening, and it goes on listening.
-- **No headphones:** an iPhone plays through the quiet earpiece while a microphone is open. So it takes turns (`Ear.air`, `Engine.mute`, `Engine.unmute`): waits until they stop, lets go of the microphone, says it on the loudspeaker through a plain `<audio>`, and listens again.
+- **No headphones:** it takes turns (`Ear.air`). It waits until they have stopped for a moment, lets go of the microphone, says it, and listens again.
+
+Which way of playing makes a sound while an app also uses the microphone differs between iPhones, and a page cannot tell that it is silent. So `Engine.mute` / `utter` / `unmute` know five ways, and the first time `earCheck` says a number in each one and the learner taps the one they heard (`set.ways`, one for headphones and one without). "No sound?" on the recording screen and "Test the sound" in Settings run it again.
+
+Headphones are only guessed from microphone names (`Ear.headset`). If it ever hears its own sentence it drops that line and starts taking turns (`earEcho`).
 
 Every address the app calls must also be in the `csp` list in `build.mjs`, or the browser blocks it silently; `test/doors.test.cjs` checks that.
 
-Headphones are only guessed from microphone names (`Ear.headset`). Settings has a sound test for phones where the guess is wrong (`set.earBy`, `set.earSeen`, `set.earMic`). If it ever hears its own sentence it drops that line and starts taking turns (`earEcho`). `test/ear.py` checks it with pretend headphones and a pretend iPhone sound system.
+`test/ear.py` checks it with pretend headphones and a pretend iPhone sound system.
+
+## One person, one number
+
+The live service often gives one person several numbers, more so when it is hurried. Three things keep that off the screen: a change of speaker in the middle of a sentence is ignored (`slip` in `Turns.orig`), voices that sound the same are joined on the phone (`Engine.link`), and a voice heard for less than a second is not a new person yet (`speakers`). An unfinished sentence gets three seconds to go on, a finished one a second and a half. "It's all one person" on any line joins the rest. `test/people.test.cjs`.
 
 ## Speed
 

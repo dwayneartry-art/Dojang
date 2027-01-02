@@ -78,7 +78,7 @@ async def main():
         if await pg.evaluate("Object.keys(JSON.parse(localStorage['dj.convos']||'{}')).length"):break
         await pg.wait_for_timeout(250)
     await pg.wait_for_timeout(2500);C=await pg.evaluate("Object.values(JSON.parse(localStorage['dj.convos']))[0]");said=[x['ko'] if x['said']=='ko' else x['en'] for x in C['lines']];print('   ',said);ok(log['async_']==1,'"Ttogi, stop" finishes and saves, and the second listen still happens after a rest')
-    ok(said==['나 안 갈래.','포항 가고 싶어.','I is hungry','아이스크림','또 포항 갔어.','비 온대.'],'saved exactly as the second listen heard it, without the order itself');await pg.evaluate("document.querySelector('#stamp').hidden=true;document.querySelector('#stamp').click()");await pg.wait_for_timeout(500);await shot('saved')
+    ok(said==['나 안 갈래.','포항 가고 싶어.','I is hungry','아이스크림 또 포항 갔어.','비 온대.'],'saved exactly as the second listen heard it, without the order itself');await pg.evaluate("document.querySelector('#stamp').hidden=true;document.querySelector('#stamp').click()");await pg.wait_for_timeout(500);await shot('saved')
     pr=[x for x in log['ai'] if 'transcript to learn from' in x][-1];ok('HARD TO HEAR: 아이스크림' in pr,'Claude is told which words were hard to hear');ok(await pg.locator('.low').count()>=1,'unclear words stay dotted in the saved talk')
     # another phone, in Spanish: paused by voice and by hand, and the answer is no
     global SAY;n0=log['open'];SAY=[(n0+1,2300,'1','ko',[('호랑이',.52),('가고',.95),('싶어.',.95)],'Quiero ir tigre.'),(n0+1,4600,'2','es',[('Ttogi,',.9),('espera.',.99)],'똑이, 기다려.'),(n0+2,1500,'1','ko',[('이상해.',.95)],'Es raro.')]
